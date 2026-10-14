@@ -24,7 +24,7 @@ export class LayerManager extends UI_Component{
   #groupClicked = false;
   constructor(root, orchestratorFuncs){
     super(root);
-
+    console.log(root)
     this.#LayerSliderProps = {
       dragging: null,
       target: -1,
@@ -393,9 +393,8 @@ export class LayerManager extends UI_Component{
   }
 
 
-  createLayer=(position, total = null)=>{
+  createLayer=(position)=>{
     const layer = this.#crLayer(position); 
-    // this.#orchestratorFuncs.updateActiveAndTotal(position, total); // HERE
     this.#renderLayers();
     return layer;
   }

@@ -26,7 +26,10 @@ export function toRGBA(s){
 export function RGBAtoHex(arr){
   return toHex(arr[0])+toHex(arr[1])+toHex(arr[2])+toHex(arr[3]);
 }
-
+/**
+ * @param {number[]} RGB
+ * 
+ */
 export function toColorVector(c) {
   const r = c[0]/255;
   const g = c[1]/255;

@@ -237,8 +237,7 @@ const btnGroupLayers = document.getElementById("btn-group-layers");
 
 const createLayer = (position, totalLayers)=>{
   if(totalLayers == 0) position = 0
-  layerManager.createLayer(position, totalLayers+1);
-  // console.log("AHA")
+  layerManager.createLayer(position);
   data.newLayer();
   orchestrator.updateActiveAndTotal(position, totalLayers+1)
   
