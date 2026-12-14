@@ -5,7 +5,7 @@ export class GroupLogic {
 
 
   #LAYER_MANAGER_EVENTS;
-  
+  #id;
   #node;
   
   constructor(id, name = null, group_id, LAYER_MANAGER_EVENTS){
@@ -13,7 +13,7 @@ export class GroupLogic {
 
     this.#LAYER_MANAGER_EVENTS = LAYER_MANAGER_EVENTS;
 
-    this.#name = (name==null)?`Layer (${id})`:name;
+    this.#name = (name==null)?`Group (${id})`:name;
     this.#visible = true;
     this.#locked = false;
     this.isSelected = false;
@@ -26,8 +26,12 @@ export class GroupLogic {
     this.component = new GroupComponent(this.#name, this.setName, this.setVisible, this.setLocked, this.setSelected, this.#DRAG_BELOW, this.#DRAG_UPPER);
   
   }
+  getId(){return this.#id;}
 
   setNode(node){ this.#node = node;}
+  getNode(){return this.#node;}
+
+  getGroup(){return this.#node.parent.id}
 
   setName(name){this.#name = name;}
   getName(){ return this.#name;}

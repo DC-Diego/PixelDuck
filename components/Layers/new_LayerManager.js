@@ -2,6 +2,7 @@ import { UI_Component } from "../UI/UI_Component.js";
 import { LayerTree } from "./LayerTree.js";
 import { LayerLogic } from "./new_LayerLogic.js"
 import { TreeNode } from "./TreeNode.js";
+import { GroupLogic } from "./new_GroupLogic.js";
 
 export class new_LayerManager extends UI_Component{
 
@@ -51,18 +52,20 @@ export class new_LayerManager extends UI_Component{
 
   #crLayer(){
     const layer = new LayerLogic(this.#layerIncrementer++, null, 0,{layerPointerDown: this.layerPointerDown ,DRAG_BELOW: ()=>{}, DRAG_UPPER: ()=>{}});
-    const position = this.#ACTIVE_LAYER == -1?0:this.#ACTIVE_LAYER+1;
-    this.#Layers_list.splice(position,0, layer);
-    this.#ACTIVE_LAYER = position;
+    
+    
+    const i = this.#ACTIVE_LAYER == -1?0:this.#ACTIVE_LAYER;
+    const position = this.#Layers_list[i].getNode().getPosition();
+    this.#Layers_list.push(layer);
 
-    const node = this.#LayerTree.insertAt(layer.getId(),true, layer.getGroup(), position);
+    const node = this.#LayerTree.insertAt(layer.getId(),true, layer.getGroup(), position+1);
     layer.setNode(node);
     return layer;
   }
 
   createLayer(){
     const layer = this.#crLayer();
-    
+    this.#ACTIVE_LAYER = layer.getId();
     this.#ORCHESTRATOR_EVENTS.updateActiveLayer(this.#ACTIVE_LAYER);
     this.buildRender();
     this.render();
@@ -70,23 +73,59 @@ export class new_LayerManager extends UI_Component{
   }
 
 
+  #dpGroup(id){
+    const original = this.#Groups_list[id];
+    const newGroup = new GroupLogic(this.#Groups_list.length, `${original.getName()} (copy)`, original.getGroup(), null);
+    
+   
+    this.#Groups_list.push(newGroup);
+
+    return newGroup;
+    
+  }
+  #dpLayer(id){
+    const original = this.#Layers_list[id];
+    const newLayer = new LayerLogic(this.#Layers_list.length, `${original.getName()} (copy)`  , original.getGroup(), {layerPointerDown: this.layerPointerDown ,DRAG_BELOW: ()=>{}, DRAG_UPPER: ()=>{}});
+
+    this.#Layers_list.push(newLayer);
+
+    return newLayer;
+
+  }
+
+
   duplicateLayer(){
     const list = this.getSelectedNodes();
+    const groupStack = [];
     for(let i =0; i < list.length;i++){
       const node = list[i];
-      if(node.isLayer){
-        const group_id = node.parent.id; // colocar group_id correto
-        const layer = this.#crLayer();
-        layer.setGroup(group_id);
-        this.#LayerTree.insert(layer.getId(), true, group_id);
-      }else{
-        const group_id = node.parent.id; // colocar group_id correto
-        // função que cria grupo
-        // função que seta o grupo do grupo
-        this.#LayerTree.insert(-1,false, group_id);
-        // -1 é id imaginário do grupo, até que ele tenha uma classe...
-      }
 
+      while(groupStack.length > 0 && groupStack[groupStack.length-1].old != node.parent.id){
+        groupStack.pop();
+
+      }
+      const group_id = groupStack.length==0? node.parent.id: groupStack[groupStack.length-1].new;
+
+
+      if(node.isLayer){
+        const new_layer = this.#dpLayer(node.id);
+        const new_layer_id = new_layer.getId();
+
+        const position =  this.#Layers_list[node.id].getNode().getPosition();
+
+        const node = this.#LayerTree.insertAt(new_layer_id,true, group_id, position+1);
+        new_layer.setNode(node);
+
+      }else{
+        const new_group = this.#dpGroup(node.id);
+        const new_group_id = new_group.getId();
+        groupStack.push({old: node.id, new: new_group_id});
+
+        const position = this.#Groups_list[node.id].getNode().getPosition();
+
+        const node = this.#LayerTree.insertAt(new_group_id,false, group_id, position+1);
+        new_group.setNode(node);
+      }
     }
 
 
