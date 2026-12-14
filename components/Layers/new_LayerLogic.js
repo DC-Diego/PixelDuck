@@ -1,4 +1,4 @@
-import {new_LayerComponent} from './new_LayerComponent.js';
+import { LayerComponent } from "./new_LayerComponent.js";
 
 export class LayerLogic{
   #id; #name;
@@ -15,7 +15,7 @@ export class LayerLogic{
     this.isActive = true;
     this.renderPosition = -1;
 
-    this.component = new new_LayerComponent(this.setName, this.setVisible, this.#name, LAYER_MANAGER_EVENTS.DRAG_BEFORE, LAYER_MANAGER_EVENTS.DRAG_AFTER);
+    this.component = new LayerComponent(this.setName, this.setVisible, this.#name, LAYER_MANAGER_EVENTS.DRAG_BEFORE, LAYER_MANAGER_EVENTS.DRAG_AFTER);
 
     this.component.on(this.component.root, "pointerdown", ()=>{LAYER_MANAGER_EVENTS.layerPointerDown(this.renderPosition);});
   }

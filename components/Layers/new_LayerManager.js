@@ -13,6 +13,8 @@ export class new_LayerManager extends UI_Component{
   #Layers_list = [];
   #Groups_list = [];
   #Render_layers = [];
+
+  
   #SHIFT_PRESSED = false;
   #CTRL_PRESSED = false;
 
