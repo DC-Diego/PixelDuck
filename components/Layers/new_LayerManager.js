@@ -67,6 +67,28 @@ export class new_LayerManager extends UI_Component{
   }
 
 
+  getSelectedGroupsAndLayers(){
+    const selectedList = [];
+    let lsg = 0; // last selected group
+    for(let i = this.#Layers_list.length-1; i >= 0; i++){
+      const e = this.#Layers_list[i];
+      const group_id = e.getGroup();
+      if(e.isSelected){
+        selectedList.push({isLayer: true, id: i});
+      }else if(this.#Groups_list[group_id].isSelected){
+        if(lsg != group_id && group_id != 0){
+          selectedList.push({isLayer: false, id: group_id});
+          lsg = group_id;
+        }
+        selectedList.push({isLayer: true, id: i});
+      }
+
+
+    }
+
+
+
+  }
 
 
 
