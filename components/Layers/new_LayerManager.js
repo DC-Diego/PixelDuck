@@ -69,7 +69,8 @@ export class new_LayerManager extends UI_Component{
 
   duplicateLayer(){
     const list = this.getSelectedNodes();
-    for(let i =0, node = list[i]; i < list.length;i++){
+    for(let i =0; i < list.length;i++){
+      const node = list[i];
       if(node.isLayer){
         const group_id = node.parent.id; // colocar group_id correto
         const layer = this.#crLayer();
@@ -94,26 +95,33 @@ export class new_LayerManager extends UI_Component{
   getSelectedNodes(){
     const list = this.#LayerTree.flatten(0);
     const result = [];
-    let lsg = -1; // last selected group
+    let groupStack = []; 
 
-    for(let i = 1, node = list[i]; i < list.length; i++){
-      
-      if(lsg != -1){
-        if(node.parent.id != lsg){
-          result.push(node);
-          continue;
-        }else{
-          lsg = -1;
-        }
+    for(let i = 1; i < list.length; i++){
+      const node = list[i];
+      while(groupStack.length !=0 && node.parent?.id != groupStack[groupStack.length-1]){
+        groupStack.pop();
+        
+      } 
+      if(groupStack.length != 0){
+        result.push(node);
+        if(!node.isLayer) groupStack.push(node.id);
+        continue;
       }
+
+
+
       if(node.isLayer){ // layer
         const l = this.#Layers_list[node.id];
         if(l.isSelected)  result.push(node);
       }else{
         const g = this.#Groups_list[node.id];
         if(g.isSelected) result.push(node);
-        lsg = node.parent.id;
+        groupStack.push(node.id);
       }
+
+
+
     }
     return result;
   }
