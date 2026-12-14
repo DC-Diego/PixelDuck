@@ -3,7 +3,6 @@ import { GroupComponent } from "./new_GroupComponent.js";
 
 export class GroupLogic {
 
-
   #LAYER_MANAGER_EVENTS;
   #id;
   #node;
@@ -17,7 +16,7 @@ export class GroupLogic {
     this.#visible = true;
     this.#locked = false;
     this.isSelected = false;
-  
+   
     
 
     this.#group_id = group_id;
