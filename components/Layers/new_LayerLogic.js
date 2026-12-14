@@ -20,6 +20,8 @@ export class LayerLogic{
     this.component.on(this.component.root, "pointerdown", ()=>{LAYER_MANAGER_EVENTS.layerPointerDown(this.renderPosition);});
   }
 
+  getId(){return this.#id;}
+
 
   setName(name){ this.#name = name;}
   getName(){ return this.#name;}
