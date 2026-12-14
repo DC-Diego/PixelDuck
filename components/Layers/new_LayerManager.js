@@ -39,7 +39,7 @@ export class new_LayerManager extends UI_Component{
       // SELECIONAR DO ULTIMO SELECIONADO, ATÉ ESSA
 
     }else if(this.#CTRL_PRESSED){
-      layer.isSelected = !layer.isSelected;
+      layer.setSelected(!layer.getSelected());
       this.#LAST_SELECTED = position;
 
     }else{
@@ -93,8 +93,7 @@ export class new_LayerManager extends UI_Component{
 
   }
 
-
-  duplicateLayer(){
+  duplicateSelected(){
     const list = this.getSelectedNodes();
     const groupStack = [];
     for(let i =0; i < list.length;i++){
@@ -127,8 +126,32 @@ export class new_LayerManager extends UI_Component{
         new_group.setNode(node);
       }
     }
+  }
 
+  removeSelected(){
+    const list = this.getSelectedNodes();
 
+    const removedList = [];
+
+    for(let i =0; i < list.length;i++){
+      const node = list[i];
+
+      if(node.isLayer){
+        if(!this.#Layers_list[node.id].isActive) continue;
+        this.#Layers_list[node.id].isActive = false;
+      }else{
+        if(!this.#Groups_list[node.id].isActive) continue;
+        this.#Groups_list[node.id].isActive = false;
+      }
+
+      const parent_pointer = node.parent;
+      const removed_node = node.parent.removeChildren(node.id, node.isLayer);
+      removed_node.setParent(parent_pointer);
+      removedList.push(removed_node);
+      
+    }
+
+    return removedList;
 
 
   }
@@ -155,10 +178,10 @@ export class new_LayerManager extends UI_Component{
 
       if(node.isLayer){ // layer
         const l = this.#Layers_list[node.id];
-        if(l.isSelected)  result.push(node);
+        if(l.getSelected())  result.push(node);
       }else{
         const g = this.#Groups_list[node.id];
-        if(g.isSelected) result.push(node);
+        if(g.getSelected()) result.push(node);
         groupStack.push(node.id);
       }
 

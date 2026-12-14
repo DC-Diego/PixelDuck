@@ -3,13 +3,15 @@ import { UI_Component } from "./UI_Component.js";
 export class LayerComponent extends UI_Component{
   #SET_NAME;
   #SET_VISIBLE;
+  #SET_SELECTED;
   #name = 'null';
 
-  constructor(set_name, set_visible, name,f_bef, f_aft){
+  constructor(set_name, set_visible, set_selected, name,f_bef, f_aft){
     super(document.createElement("div"));
 
     this.#SET_NAME = set_name;
     this.#SET_VISIBLE = set_visible;
+    this.#SET_SELECTED = set_selected;
     this.#name = name;
 
     this.root.classList.add("layer");
@@ -72,6 +74,12 @@ export class LayerComponent extends UI_Component{
   #buttonPointerDown = (f)=>{
     f.stopPropagation();
     this.toggleVisible();
+  }
+
+
+  setSelected = (v)=>{
+    this.#SET_SELECTED(v);
+
   }
 
   setVisible = (v)=>{

@@ -77,6 +77,9 @@ export class GroupComponent extends UI_Component{
 
   }
 
+  setSelected = (v)=>{
+    this.#SET_SELECTED(v);
+  }
 
   setItem = (item)=>{
     this.GroupLayersArea.appendChild(item);

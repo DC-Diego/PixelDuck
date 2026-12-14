@@ -6,6 +6,7 @@ export class GroupLogic {
   #LAYER_MANAGER_EVENTS;
   #id;
   #node;
+  #isSelected;
   
   constructor(id, name = null, group_id, LAYER_MANAGER_EVENTS){
     this.#id = id;
@@ -15,7 +16,7 @@ export class GroupLogic {
     this.#name = (name==null)?`Group (${id})`:name;
     this.#visible = true;
     this.#locked = false;
-    this.isSelected = false;
+    this.#isSelected = false;
    
     
 
@@ -44,9 +45,13 @@ export class GroupLogic {
   setLocked(locked){this.#locked = locked;}
   getLocked(){ return this.#locked;}
 
-  setSelected(selected){this.isSelected = selected;}
-  getSelected(){ return this.isSelected;}
-
+  setSelected(selected){
+    this.#isSelected = selected;
+    if(selected) this.component.root.classList.add("selected");
+    else this.component.root.classList.remove("selected");
+  
+  }
+  getSelected(){ return this.#isSelected;}
 
   #DRAG_BELOW(){
     this.#LAYER_MANAGER_EVENTS.DRAG_BELOW(this.#node.getPosition());

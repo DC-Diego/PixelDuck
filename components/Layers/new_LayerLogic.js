@@ -5,13 +5,14 @@ export class LayerLogic{
   #group_id; #lock; #visible;
   #node;
   #LAYER_MANAGER_EVENTS;
+  #isSelected;
 
   constructor(id, name = null, group_id = 0, LAYER_MANAGER_EVENTS){
     this.#id = id;
     this.#name = (name==null)?`Layer (${id})`:name;
     this.#visible = true;
     this.#lock = false;
-    this.isSelected = false;
+    this.#isSelected = false;
     this.#group_id = group_id;
     this.opacity = 100;
     this.isActive = true;
@@ -19,7 +20,7 @@ export class LayerLogic{
 
     this.#LAYER_MANAGER_EVENTS = LAYER_MANAGER_EVENTS;
 
-    this.component = new LayerComponent(this.setName, this.setVisible, this.#name, this.#DRAG_BELOW, this.#DRAG_UPPER);
+    this.component = new LayerComponent(this.setName, this.setVisible, this.setSelected, this.#name, this.#DRAG_BELOW, this.#DRAG_UPPER);
 
     this.component.on(this.component.root, "pointerdown", ()=>{LAYER_MANAGER_EVENTS.layerPointerDown(this.renderPosition);});
   }
@@ -56,8 +57,13 @@ export class LayerLogic{
   }
 
 
-
-
+  setSelected(selected){
+    this.#isSelected = selected;
+    if(selected) this.component.root.classList.add("selected");
+    else this.component.root.classList.remove("selected");
+  
+  }
+  getSelected(){ return this.#isSelected;}
 
 
 
