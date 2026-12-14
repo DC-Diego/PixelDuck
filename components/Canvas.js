@@ -26,6 +26,7 @@ export class Canvas extends UI_Component{
     this.#context.imageSmoothingEnabled = false;;
 
     this.on(this.root, "pointerdown", (e)=>{
+      this.root.setPointerCapture(e.pointerId);
       this.isPressing = true;
       tools.pointerDown(this.#normalizeX(Math.floor(e.offsetX)), this.#normalizeY(Math.floor(e.offsetY)), this) 
     });

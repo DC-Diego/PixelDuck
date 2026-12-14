@@ -12,7 +12,7 @@ export class new_LayerManager extends UI_Component{
   #LayerTree = null;
 
   #Layers_list = [];
-  #Groups_list = [];
+  #Groups_list = [null];
   #Render_layers = [];
 
 
@@ -48,7 +48,14 @@ export class new_LayerManager extends UI_Component{
     }
   }
 
+  #crGroup(){
+    const newGroup = new GroupLogic(this.#Groups_list.length, null, 0, null);
+    this.#Groups_list.push(newGroup);
 
+    return newGroup;
+
+
+  }
 
   #crLayer(){
     const layer = new LayerLogic(this.#layerIncrementer++, null, 0,{layerPointerDown: this.layerPointerDown ,DRAG_BELOW: ()=>{}, DRAG_UPPER: ()=>{}});
@@ -71,6 +78,24 @@ export class new_LayerManager extends UI_Component{
     this.render();
     return layer;
   }
+
+  groupSelected(){
+    const list = this.getSelectedNodes();
+
+    const group = this.#crGroup();
+    const nodeGroup = new TreeNode(group.getId(),false, 0);
+    group.setNode(nodeGroup);
+
+    for(let i =0; i < list.length;i++){
+      const node = list[i];
+      nodeGroup.appendChildren(node);
+
+
+    }
+
+
+  }
+
 
 
   #dpGroup(id){
@@ -190,8 +215,6 @@ export class new_LayerManager extends UI_Component{
     }
     return result;
   }
-
-
 
 
   cleanRenderLayers(){
