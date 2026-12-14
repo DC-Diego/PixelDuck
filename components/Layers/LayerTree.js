@@ -27,11 +27,12 @@ export class LayerTree{
   }
 
   insertAt(id, isLayer, group_id, position) {
-    const parent = group_id === 0? this.#Root: this.DFS(this.#Root, group_id, false);
+    const node = group_id === 0? this.#Root: this.DFS(this.#Root, group_id, false);
 
-    if (!parent) return false;
+    if (!node) return false;
     const child = new TreeNode(id, isLayer, group_id);
-    return parent.insertAt(position, child);
+    if(node.insertAt(position, child)) return child;
+    return null;
   }
   insert(id, isLayer, group_id){
     const node = group_id === 0? this.#Root: this.DFS(this.#Root, false, group_id);

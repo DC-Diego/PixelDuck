@@ -1,6 +1,6 @@
 import { UI_Component } from "../UI/UI_Component.js";
 import { LayerTree } from "./LayerTree.js";
-import { new_LayerLogic } from "./new_LayerLogic.js"
+import { LayerLogic } from "./new_LayerLogic.js"
 import { TreeNode } from "./TreeNode.js";
 
 export class new_LayerManager extends UI_Component{
@@ -14,7 +14,7 @@ export class new_LayerManager extends UI_Component{
   #Groups_list = [];
   #Render_layers = [];
 
-  
+
   #SHIFT_PRESSED = false;
   #CTRL_PRESSED = false;
 
@@ -50,12 +50,13 @@ export class new_LayerManager extends UI_Component{
 
 
   #crLayer(){
-    const layer = new new_LayerLogic(this.#layerIncrementer++, null, 0,{layerPointerDown: this.layerPointerDown ,DRAG_BEFORE: ()=>{}, DRAG_AFTER: ()=>{}});
+    const layer = new LayerLogic(this.#layerIncrementer++, null, 0,{layerPointerDown: this.layerPointerDown ,DRAG_BELOW: ()=>{}, DRAG_UPPER: ()=>{}});
     const position = this.#ACTIVE_LAYER == -1?0:this.#ACTIVE_LAYER+1;
     this.#Layers_list.splice(position,0, layer);
     this.#ACTIVE_LAYER = position;
 
-    this.#LayerTree.insertAt(layer.getId(),true, layer.getGroup(), position);
+    const node = this.#LayerTree.insertAt(layer.getId(),true, layer.getGroup(), position);
+    layer.setNode(node);
     return layer;
   }
 

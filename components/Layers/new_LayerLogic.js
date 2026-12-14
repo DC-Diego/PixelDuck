@@ -3,6 +3,8 @@ import { LayerComponent } from "./new_LayerComponent.js";
 export class LayerLogic{
   #id; #name;
   #group_id; #lock; #visible;
+  #node;
+  #LAYER_MANAGER_EVENTS;
 
   constructor(id, name = null, group_id = 0, LAYER_MANAGER_EVENTS){
     this.#id = id;
@@ -15,10 +17,14 @@ export class LayerLogic{
     this.isActive = true;
     this.renderPosition = -1;
 
-    this.component = new LayerComponent(this.setName, this.setVisible, this.#name, LAYER_MANAGER_EVENTS.DRAG_BEFORE, LAYER_MANAGER_EVENTS.DRAG_AFTER);
+    this.#LAYER_MANAGER_EVENTS = LAYER_MANAGER_EVENTS;
+
+    this.component = new LayerComponent(this.setName, this.setVisible, this.#name, this.#DRAG_BELOW, this.#DRAG_UPPER);
 
     this.component.on(this.component.root, "pointerdown", ()=>{LAYER_MANAGER_EVENTS.layerPointerDown(this.renderPosition);});
   }
+
+  setNode(node){ this.#node = node;}
 
   getId(){return this.#id;}
 
@@ -39,8 +45,15 @@ export class LayerLogic{
     return this.#group_id;
   }
   
+  #DRAG_BELOW(){
+    this.#LAYER_MANAGER_EVENTS.DRAG_BELOW(this.#node.getPosition());
 
+  }
 
+  #DRAG_UPPER(){
+
+    this.LAYER_MANAGER_EVENTS.DRAG_UPPER(this.#node.getPosition()+1);
+  }
 
 
 

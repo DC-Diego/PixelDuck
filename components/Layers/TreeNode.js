@@ -3,6 +3,7 @@ export class TreeNode{
   id;
   isLayer; // layer or group
   parent; // top
+  #position;
   #children = [];
 
   //
@@ -20,6 +21,7 @@ export class TreeNode{
       this.#children.push(child);
       child.setParent(this);
     }
+    this.updateChildrenPosition();
   }
 
   setParent(pointerParent){
@@ -37,17 +39,34 @@ export class TreeNode{
     const [child] = this.#children.splice(index, 1);
     child.parent = null;
 
+    this.updateChildrenPosition();
+    
     return child;
-}
+  }
 
-  insertAt(index, child) {
-    if (index < 0 || index > this.#children.length) {
+  setPosition(i){
+    this.#position = i;
+  }
+  getPosition(){
+    return this.#position;
+  }
+
+  updateChildrenPosition(){
+    for(let i = 0; i < this.#children.length;i ++){
+      this.#children[i].setPosition(i);
+    }
+
+  }
+
+  insertAt(position, child) {
+    if (position < 0 || position > this.#children.length) {
         return false;
     }
 
     child.parent = this;
-    this.#children.splice(index, 0, child);
+    this.#children.splice(position, 0, child);
+    this.updateChildrenPosition()
     return true;
-}
+  }
 
 }
