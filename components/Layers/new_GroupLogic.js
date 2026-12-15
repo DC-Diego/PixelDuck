@@ -6,8 +6,10 @@ export class GroupLogic {
   #LAYER_MANAGER_EVENTS;
   #id;
   #node;
+  #name; #visible; #locked;
   #isSelected;
-  
+
+
   constructor(id, name = null, group_id, LAYER_MANAGER_EVENTS){
     this.#id = id;
 
@@ -20,7 +22,7 @@ export class GroupLogic {
    
     
 
-    this.#group_id = group_id;
+    // this.#group_id = group_id;
     this.opacity = 100;
     this.isActive = true;
     this.component = new GroupComponent(this.#name, this.setName, this.setVisible, this.setLocked, this.setSelected, this.#DRAG_BELOW, this.#DRAG_UPPER);

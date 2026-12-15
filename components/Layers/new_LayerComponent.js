@@ -1,4 +1,4 @@
-import { UI_Component } from "./UI_Component.js";
+import { UI_Component } from "../UI/UI_Component.js";
 
 export class LayerComponent extends UI_Component{
   #SET_NAME;

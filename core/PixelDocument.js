@@ -49,8 +49,8 @@ export class PixelDocument {
 
 
   #setPixelMatrix(layerData){
-    console.log(layerData);
-    console.log(new Error().stack);
+    // console.log(layerData);
+    // console.log(new Error().stack);
 
     // alert("AGAGAG")
     // this.#PixelMatrix
@@ -106,8 +106,8 @@ export class PixelDocument {
   }
 
   setActiveLayer(id){
-    console.log("AAAAAAAAAAA   "+id)
-    console.log(this.#data)
+    // console.log("AAAAAAAAAAA   "+id)
+    // console.log(this.#data)
     this.#activeLayer = id;
     this.#reloadRefs();
   }

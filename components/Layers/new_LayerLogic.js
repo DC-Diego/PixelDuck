@@ -16,16 +16,16 @@ export class LayerLogic{
     this.#group_id = group_id;
     this.opacity = 100;
     this.isActive = true;
-    this.renderPosition = -1;
 
     this.#LAYER_MANAGER_EVENTS = LAYER_MANAGER_EVENTS;
 
     this.component = new LayerComponent(this.setName, this.setVisible, this.setSelected, this.#name, this.#DRAG_BELOW, this.#DRAG_UPPER);
 
-    this.component.on(this.component.root, "pointerdown", ()=>{LAYER_MANAGER_EVENTS.layerPointerDown(this.renderPosition);});
+    this.component.on(this.component.root, "pointerdown", (e)=>{LAYER_MANAGER_EVENTS.layerPointerDown(e,this.#id);});
   }
 
   setNode(node){ this.#node = node;}
+  getNode(){return this.#node;}
 
   getId(){return this.#id;}
 

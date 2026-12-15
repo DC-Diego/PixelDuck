@@ -21,6 +21,7 @@ import { TabView } from '../components/UI/TabView.js';
 import { PropertiesManager } from '../components/Properties/PropertiesManager.js';
 import { PixelDocument } from '../core/PixelDocument.js';
 import { ToolsService } from '../Tools/ToolsService.js';
+import { new_LayerManager } from '../components/Layers/new_LayerManager.js';
 
 const stateManager = new StateManager();
 const orchestrator = new Orchestrator(stateManager);
@@ -38,7 +39,10 @@ const canvasArea = document.getElementById("canvasArea");
 const timeline = new Timeline(document.getElementById("timeline-viewport") , document.getElementById("frameArea"), { updateCurrentFrame: orchestrator.updateCurrentFrame, reorderFrames: data.reorder });
 
 
-const layerManager = new LayerManager(document.getElementById("layer-area") ,  { updateActiveLayer: orchestrator.updateActiveLayer, updateTotalLayers: orchestrator.updateTotalLayers, updateActiveAndTotal: orchestrator.updateActiveAndTotal  });
+// const layerManager = new LayerManager(document.getElementById("layer-area") ,  { updateActiveLayer: orchestrator.updateActiveLayer, updateTotalLayers: orchestrator.updateTotalLayers, updateActiveAndTotal: orchestrator.updateActiveAndTotal  });
+
+const newLayerManager = new new_LayerManager(document.getElementById("layer-area") ,  { updateActiveLayer: orchestrator.updateActiveLayer, updateTotalLayers: orchestrator.updateTotalLayers, updateActiveAndTotal: orchestrator.updateActiveAndTotal  });
+
 
 const App = new AppPipeline(pixelDocument);
 
@@ -210,7 +214,7 @@ const currentFrame = new Stepper(document.getElementById("currentFrame"),1 ,1, t
 
 const startingFrame = new Stepper(document.getElementById("starterFrame"), 1,1, false, orchestrator.updateStartFrame );
 const layerOpacity = new Stepper(document.getElementById("opacity"), 1,0.5, true, (e)=>{ 
-  layerManager.setOpacity(e);
+  // layerManager.setOpacity(e);
   TEMPORARY_SETCANVASOPACITY(e);
 
 });
@@ -237,25 +241,32 @@ const btnGroupLayers = document.getElementById("btn-group-layers");
 
 const createLayer = (position, totalLayers)=>{
   if(totalLayers == 0) position = 0
-  layerManager.createLayer(position);
+  // layerManager.createLayer(position);
+  const layer = newLayerManager.createLayer();
   data.newLayer();
-  orchestrator.updateActiveAndTotal(position, totalLayers+1)
+  orchestrator.updateActiveAndTotal(layer.getId(), newLayerManager.getTotalLayers());
+  newLayerManager.render()
   
 }
 const duplicateLayer = (position, totalLayers)=>{
-  const qtd = layerManager.duplicateLayer(position+1, data.duplicateLayer, totalLayers);
+  // const qtd = layerManager.duplicateLayer(position+1, data.duplicateLayer, totalLayers);
+  const qtd = newLayerManager.duplicateSelected(data.duplicateLayer);
   // orchestrator.updateTotalLayers(totalLayers+qtd);
-  
+  orchestrator.updateActiveAndTotal(newLayerManager.getActiveLayer(), newLayerManager.getTotalLayers());
+  newLayerManager.render();
 }
 
 const removeLayer = (totalLayers)=>{
-  layerManager.removeLayer();
+  // layerManager.removeLayer();
+  newLayerManager.removeSelected()
+  // newLayerManager.render()
   // orchestrator.updateTotalLayers(totalLayers-1);
 
 }
 
 btnGroupLayers.addEventListener("pointerdown", ()=>{
-  const group = layerManager.groupLayers();
+  // const group = layerManager.groupLayers();
+  const group = newLayerManager.groupSelected();
   orchestrator.updateActiveLayer(group.getRepresentative().renderableOrder);
 });
 
@@ -354,20 +365,23 @@ stateManager.subscribe((s)=>{
   
   // layer update 
   console.log(data)
-  layerManager.setActiveLayer(s.activeLayer);
+
+  // layerManager.setActiveLayer(s.activeLayer);
+  newLayerManager.setActiveLayer(s.activeLayer);
+  
   pixelDocument.setActiveLayer(s.activeLayer);
-  layerOpacity.setValue(layerManager.getOpacity());
+  // layerOpacity.setValue(layerManager.getOpacity());
   
   // Render + infos
   timeline.setFrameById(s.currentFrame);
   pixelDocument.setActiveFrame(s.currentFrame);
   
   // PROBLEM: maybe its useless, data only to render on canvas
-  layerManager.setLayersData(data.getFrameData(s.currentFrame));
+  // layerManager.setLayersData(data.getFrameData(s.currentFrame));
   
   // canvasArea.innerText = layerManager.getData().data;
-  currentCanvas.innerText = layerManager.getData();
-  TEMPORARY_SETCANVASOPACITY(layerManager.getOpacity());
+  // currentCanvas.innerText = layerManager.getData();
+  // TEMPORARY_SETCANVASOPACITY(layerManager.getOpacity());
   
   
   document.getElementById("info-qtdFrames-js").innerText=`Quantidade de frames: ${s.totalFrames}`;

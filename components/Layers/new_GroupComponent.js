@@ -1,6 +1,4 @@
-import { UI_Component } from "./UI_Component.js";
-
-
+import { UI_Component } from "../UI/UI_Component.js";
 
 export class GroupComponent extends UI_Component{
   static qtd = 1;
@@ -61,7 +59,6 @@ export class GroupComponent extends UI_Component{
   
     this.display = false;
     this.visible = true;
-    this.#orchestratorFuncs = ofunc;
     this.lock = false;
 
 
