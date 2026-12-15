@@ -9,7 +9,7 @@ export class LayerLogic{
 
   constructor(id, name = null, group_id = 0, LAYER_MANAGER_EVENTS){
     this.#id = id;
-    this.#name = (name==null)?`Layer (${id})`:name;
+    this.#name = (name==null)?`Layer ${id}`:name;
     this.#visible = true;
     this.#lock = false;
     this.#isSelected = false;

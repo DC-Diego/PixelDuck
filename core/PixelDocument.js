@@ -109,7 +109,6 @@ export class PixelDocument {
     // console.log("AAAAAAAAAAA   "+id)
     // console.log(this.#data)
     this.#activeLayer = id;
-    this.#reloadRefs();
   }
 
   getActiveFrame(){
@@ -138,10 +137,10 @@ export class PixelDocument {
 
   #reloadRefs(){
     // return
+    if(this.#activeFrame == -1 || this.#activeLayer == -1) return;
     this.#activeFrame_ref = this.#data.getFrameById(this.#activeFrame);
 
     this.#activeLayer_ref = this.#activeFrame_ref.getLayer(this.#activeLayer);
-
     this.#setPixelMatrix(this.#activeLayer_ref.data);
 
   }

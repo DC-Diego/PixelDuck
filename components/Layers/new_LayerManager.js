@@ -7,8 +7,6 @@ import { GroupLogic } from "./new_GroupLogic.js";
 export class new_LayerManager extends UI_Component{
 
 
-  #layerIncrementer = 0;
-  
   #LayerTree = null;
 
   #Layers_list = [];
@@ -24,6 +22,9 @@ export class new_LayerManager extends UI_Component{
   #ACTIVE_LAYER = -1;
   #LAST_SELECTED = -1;
 
+  #activeLayers = 0;
+
+
   constructor(layersArea, ORCHESTRATOR_EVENTS){
     super(layersArea);
     this.#ORCHESTRATOR_EVENTS = ORCHESTRATOR_EVENTS;
@@ -34,11 +35,12 @@ export class new_LayerManager extends UI_Component{
   setActiveLayer(i){
     console.log(this.#ACTIVE_LAYER, i);
     if(this.#ACTIVE_LAYER != -1) this.#Layers_list[this.#ACTIVE_LAYER].component.root?.classList.remove('active');
-    this.#ACTIVE_LAYER = i;
-    this.#Layers_list[i].component.root.classList.add('active');
-
-    this.deselectAllNodes();
-    this.#Layers_list[i].setSelected(true);
+    if(i != -1){
+      this.deselectAllNodes();
+      this.#ACTIVE_LAYER = i;
+      this.#Layers_list[i].component.root.classList.add('active');
+      this.#Layers_list[i].setSelected(true);
+    }    
   }
 
 
@@ -69,13 +71,13 @@ export class new_LayerManager extends UI_Component{
   }
 
   #crLayer(){
-    const layer = new LayerLogic(this.#layerIncrementer++, null, 0,{layerPointerDown: (e,i)=>{this.layerPointerDown(e,i)} ,DRAG_BELOW: ()=>{}, DRAG_UPPER: ()=>{}});
+    const layer = new LayerLogic(this.#Layers_list.length, null, 0,{layerPointerDown: (e,i)=>{this.layerPointerDown(e,i)} ,DRAG_BELOW: ()=>{}, DRAG_UPPER: ()=>{}});
     
     this.#Layers_list.push(layer);
     
     
     let node;
-    if(this.#Layers_list.length-1 == 0){
+    if(this.#activeLayers == 0){
       node = this.#LayerTree.insert(layer.getId(),true, layer.getGroup());
     }else{
       const i = this.#ACTIVE_LAYER == -1?0:this.#ACTIVE_LAYER;
@@ -85,6 +87,7 @@ export class new_LayerManager extends UI_Component{
     } 
 
     layer.setNode(node);
+    this.#activeLayers++;
     return layer;
   }
 
@@ -127,7 +130,7 @@ export class new_LayerManager extends UI_Component{
     const newLayer = new LayerLogic(this.#Layers_list.length, `${original.getName()} (copy)`  , original.getGroup(), {layerPointerDown: (e,i)=>{this.layerPointerDown(e,i)} ,DRAG_BELOW: ()=>{}, DRAG_UPPER: ()=>{}});
 
     this.#Layers_list.push(newLayer);
-
+    this.#activeLayers++;
     return newLayer;
 
   }
@@ -148,7 +151,6 @@ export class new_LayerManager extends UI_Component{
       if(node.isLayer){
         const new_layer = this.#dpLayer(node.id);
         const new_layer_id = new_layer.getId();
-        console.log(new_layer_id);
 
         const position =  this.#Layers_list[node.id].getNode().getPosition();
 
@@ -180,6 +182,7 @@ export class new_LayerManager extends UI_Component{
       if(node.isLayer){
         if(!this.#Layers_list[node.id].isActive) continue;
         this.#Layers_list[node.id].isActive = false;
+        this.#activeLayers--;
       }else{
         if(!this.#Groups_list[node.id].isActive) continue;
         this.#Groups_list[node.id].isActive = false;
@@ -251,12 +254,12 @@ export class new_LayerManager extends UI_Component{
 
   }
 
-   getActiveLayer(){
+  getActiveLayer(){
     return this.#ACTIVE_LAYER;
   }
 
   getTotalLayers(){
-    return this.#Layers_list.length;
+    return this.#activeLayers;
   }
 
 
@@ -269,30 +272,30 @@ export class new_LayerManager extends UI_Component{
   render(){
     this.root.innerHTML = "";
     const renderList = this.#LayerTree.flatten(0);
-    // console.log(renderList)
+
+    const postRender = [];
     for(let i = 1; i < renderList.length;i++){
       const node = renderList[i];
-      // console.log(node)
       if(node.isLayer){
         const layer = this.#Layers_list[node.id];
         if(node.parent.id==0){
-          this.layersArea_append(layer.component.root);
+          postRender.push(layer.component.root);
         }else{
           this.#Groups_list[node.parent.id].component.appendChild(layer.component.root);
         }
       }else{
         const group = this.#Groups_list[node.id];
         if(node.parent.id==0){
-          this.layersArea_append(group.component.root);
+          postRender.push(group.component.root);
         }else{
           this.#Groups_list[node.parent.id].component.appendChild(group.component.root);
         }
       }
-
-      
-
-
     }
+    for(let i = postRender.length-1; i >=0 ; i--){
+      this.layersArea_append(postRender[i]);
+    }
+
 
   }
 

@@ -249,9 +249,7 @@ const createLayer = (position, totalLayers)=>{
   
 }
 const duplicateLayer = (position, totalLayers)=>{
-  // const qtd = layerManager.duplicateLayer(position+1, data.duplicateLayer, totalLayers);
   const qtd = newLayerManager.duplicateSelected(data.duplicateLayer);
-  // orchestrator.updateTotalLayers(totalLayers+qtd);
   orchestrator.updateActiveAndTotal(newLayerManager.getActiveLayer(), newLayerManager.getTotalLayers());
   newLayerManager.render();
 }
@@ -259,7 +257,9 @@ const duplicateLayer = (position, totalLayers)=>{
 const removeLayer = (totalLayers)=>{
   // layerManager.removeLayer();
   newLayerManager.removeSelected()
-  // newLayerManager.render()
+  orchestrator.updateActiveAndTotal(-1, newLayerManager.getTotalLayers());
+
+  newLayerManager.render()
   // orchestrator.updateTotalLayers(totalLayers-1);
 
 }
