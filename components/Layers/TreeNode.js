@@ -60,11 +60,10 @@ export class TreeNode{
   }
 
   insertAt(position, child) {
-    if (position < 0 || position > this.#children.length) {
-        return false;
+    if (position < 0 ) {
+      return false;
     }
-
-    child.parent = this;
+    child.setParent(this);
     this.#children.splice(position, 0, child);
     this.updateChildrenPosition()
     return true;

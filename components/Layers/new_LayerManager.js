@@ -220,10 +220,8 @@ export class new_LayerManager extends UI_Component{
     const groupStack = [];
     for(let i =0; i < list.length;i++){
       const node = list[i];
-
       while(groupStack.length > 0 && groupStack[groupStack.length-1].old != node.parent.id){
         groupStack.pop();
-
       }
       const group_id = groupStack.length==0? node.parent.id: groupStack[groupStack.length-1].new;
 
@@ -231,9 +229,8 @@ export class new_LayerManager extends UI_Component{
       if(node.isLayer){
         const new_layer = this.#dpLayer(node.id);
         const new_layer_id = new_layer.getId();
-        
+
         const position =  this.#Layers_list[node.id].getNode().getPosition();
-        
         const newNode = this.#LayerTree.insertAt(new_layer_id,true, group_id, position+1);
         new_layer.setNode(newNode);
         duplicateLayerFunc(node.id);
@@ -241,14 +238,12 @@ export class new_LayerManager extends UI_Component{
         const new_group = this.#dpGroup(node.id);
         const new_group_id = new_group.getId();
         groupStack.push({old: node.id, new: new_group_id});
-
         const position = this.#Groups_list[node.id].getNode().getPosition();
 
         const newNode = this.#LayerTree.insertAt(new_group_id,false, group_id, position+1);
         new_group.setNode(newNode);
       }
     }
-    // this.deselectAllNodes();
   }
 
   removeSelected(){
@@ -360,7 +355,6 @@ export class new_LayerManager extends UI_Component{
   }
 
   render(){
-    console.log("render")
     this.clearGroups();
     const renderList = this.#LayerTree.flatten(0);
     const postRender = [];
@@ -371,7 +365,6 @@ export class new_LayerManager extends UI_Component{
         if(node.parent.id==0){
           postRender.push(layer.component.root);
         }else{
-          // console.log(this.#Groups_list[node.parent.id])
           this.#Groups_list[node.parent.id].component.appendChild(layer.component.root);
         }
       }else{
