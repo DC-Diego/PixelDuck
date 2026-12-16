@@ -81,8 +81,8 @@ export class new_LayerManager extends UI_Component{
       node = this.#LayerTree.insert(layer.getId(),true, layer.getGroup());
     }else{
       const i = this.#ACTIVE_LAYER == -1?0:this.#ACTIVE_LAYER;
-      // console.log(i)
       const position = this.#Layers_list[i].getNode().getPosition();
+      layer.setGroup(this.#Layers_list[i].getNode().parent.id);
       node = this.#LayerTree.insertAt(layer.getId(),true, layer.getGroup(), position+1);
     } 
 
