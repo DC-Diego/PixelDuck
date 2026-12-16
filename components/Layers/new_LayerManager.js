@@ -55,7 +55,7 @@ export class new_LayerManager extends UI_Component{
       this.#LAST_SELECTED = position;
 
     }else{
-      console.log("CHEGUEI", position)
+      // console.log("CHEGUEI", position)
       
       this.#ORCHESTRATOR_EVENTS.updateActiveLayer(position);
     }
@@ -81,7 +81,7 @@ export class new_LayerManager extends UI_Component{
       node = this.#LayerTree.insert(layer.getId(),true, layer.getGroup());
     }else{
       const i = this.#ACTIVE_LAYER == -1?0:this.#ACTIVE_LAYER;
-      console.log(i)
+      // console.log(i)
       const position = this.#Layers_list[i].getNode().getPosition();
       node = this.#LayerTree.insertAt(layer.getId(),true, layer.getGroup(), position+1);
     } 
@@ -155,13 +155,12 @@ export class new_LayerManager extends UI_Component{
       if(node.isLayer){
         const new_layer = this.#dpLayer(node.id);
         const new_layer_id = new_layer.getId();
-
+        
         const position =  this.#Layers_list[node.id].getNode().getPosition();
-
+        
         const newNode = this.#LayerTree.insertAt(new_layer_id,true, group_id, position+1);
         new_layer.setNode(newNode);
         duplicateLayerFunc(node.id);
-
       }else{
         const new_group = this.#dpGroup(node.id);
         const new_group_id = new_group.getId();
@@ -173,6 +172,7 @@ export class new_LayerManager extends UI_Component{
         new_group.setNode(newNode);
       }
     }
+    // this.deselectAllNodes();
   }
 
   removeSelected(){
@@ -198,7 +198,6 @@ export class new_LayerManager extends UI_Component{
       removedList.push(removed_node);
       
     }
-
     return removedList;
 
 
@@ -229,8 +228,10 @@ export class new_LayerManager extends UI_Component{
         if(l.getSelected())  result.push(node);
       }else{
         const g = this.#Groups_list[node.id];
-        if(g.getSelected()) result.push(node);
-        groupStack.push(node.id);
+        if(g.getSelected()){
+          result.push(node);
+          groupStack.push(node.id);
+        } 
       }
 
 
@@ -268,15 +269,23 @@ export class new_LayerManager extends UI_Component{
 
 
   layersArea_append(child){
-    // console.log(child)
+    // "group 0"
     this.root.appendChild(child);
 
   }
 
+
+  clearGroups(){
+    this.root.replaceChildren();
+    for(let i =1; i< this.#Groups_list.length;i++){
+      const group = this.#Groups_list[i];
+      group.component.clearChildren();
+    }
+  }
+
   render(){
-    this.root.innerHTML = "";
+    this.clearGroups();
     const renderList = this.#LayerTree.flatten(0);
-    console.log(renderList);
     const postRender = [];
     for(let i = 1; i < renderList.length;i++){
       const node = renderList[i];
@@ -285,7 +294,7 @@ export class new_LayerManager extends UI_Component{
         if(node.parent.id==0){
           postRender.push(layer.component.root);
         }else{
-          console.log(this.#Groups_list[node.parent.id])
+          // console.log(this.#Groups_list[node.parent.id])
           this.#Groups_list[node.parent.id].component.appendChild(layer.component.root);
         }
       }else{
