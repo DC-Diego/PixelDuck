@@ -41,6 +41,10 @@ export class new_LayerManager extends UI_Component{
     this.#ORCHESTRATOR_EVENTS = ORCHESTRATOR_EVENTS;
     this.#LayerTree = new LayerTree();
 
+    layersArea.draggable = true;
+    console.log(layersArea, this.root)
+    this.on(layersArea, "dragover", (e) => {e.preventDefault(); });
+    this.on(layersArea, "drop", (e)=>{ this.moveLayers(0,0); } );
     this.on(document, "keydown", new_LayerManager.#documentKey);
     this.on(document, "keyup", new_LayerManager.#documentKey);
   }
