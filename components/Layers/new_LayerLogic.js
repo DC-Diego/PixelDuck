@@ -19,7 +19,7 @@ export class LayerLogic{
 
     this.#LAYER_MANAGER_EVENTS = LAYER_MANAGER_EVENTS;
 
-    this.component = new LayerComponent((v)=>this.setName(v), (v)=>this.setVisible(v),(v)=> this.setSelected(v), this.#name, this.#DRAG_BELOW, this.#DRAG_UPPER);
+    this.component = new LayerComponent((v)=>this.setName(v), (v)=>this.setVisible(v),(v)=> this.setSelected(v), this.#name, ()=>{this.#DRAG_BELOW()}, ()=>{this.#DRAG_UPPER()});
 
     this.component.on(this.component.root, "pointerdown", (e)=>{LAYER_MANAGER_EVENTS.layerPointerDown(e,this.#id);});
   }
@@ -47,13 +47,12 @@ export class LayerLogic{
   }
   
   #DRAG_BELOW(){
-    this.#LAYER_MANAGER_EVENTS.DRAG_BELOW(this.#node.getPosition());
+    this.#LAYER_MANAGER_EVENTS.DRAG_BELOW(this.#node.parent.id,this.#node.getPosition());
 
   }
 
   #DRAG_UPPER(){
-
-    this.LAYER_MANAGER_EVENTS.DRAG_UPPER(this.#node.getPosition()+1);
+    this.#LAYER_MANAGER_EVENTS.DRAG_UPPER(this.#node.parent.id ,this.#node.getPosition()+1);
   }
 
 

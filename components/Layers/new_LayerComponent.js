@@ -17,7 +17,7 @@ export class LayerComponent extends UI_Component{
     this.root.classList.add("layer");
     this.root.draggable = true;
     this.root.innerHTML = `
-    <div class="js-upper-layer-drag"> </div>
+    <div class="js-upper-layer-drag" draggable=true> </div>
     <div class="sub-layer">
     <button class="layer-eye" style="margin: 0; min-width: 40px;  width: 40px;" >
       <svg viewBox="0 0 16 16" style="width: 90%; height: 90%;"  >
@@ -43,9 +43,31 @@ export class LayerComponent extends UI_Component{
     this.on(this.input, "blur", this.cancelName );
     this.on(this.input, "keydown", this.inputKeyDown );
     this.on(this.h1, "pointerdown", this.h1PointerDown );
-    this.on(this.bottomLayerDrag, "dragover", ()=> f_bef() );
-    this.on(this.topLayerDrag, "dragover", ()=> f_aft() );
+    this.on(this.bottomLayerDrag, "drop", ()=> f_bef() );
+    this.on(this.topLayerDrag, "drop", ()=> f_aft() );
+  
+    this.on(this.root, "dragover", this.#root_dragover);
+    this.on(this.root, "dragleave", this.#root_dragleave);
+    this.on(this.root, "drop", this.#root_dragleave);
+  
   }
+
+  #root_dragleave = (e)=>{
+    e.preventDefault(); 
+    e.stopPropagation();
+    if (this.root.contains(e.relatedTarget)) return;
+    this.root.classList.remove("JSLayerDragging")
+
+  }
+
+  #root_dragover = (e)=>{
+    e.preventDefault(); 
+    e.stopPropagation();
+    this.root.classList.add("JSLayerDragging")
+
+
+  }
+
 
   inputKeyDown = (e)=>{
     switch(e.key){

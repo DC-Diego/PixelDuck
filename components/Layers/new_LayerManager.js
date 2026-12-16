@@ -61,6 +61,37 @@ export class new_LayerManager extends UI_Component{
     }
   }
 
+
+
+  moveLayers(destiny_group, position){
+    const list = this.getSelectedNodes();
+    const groupStack = [];
+    for(let i =0; i < list.length;i++){
+      const node = list[i];
+
+      while(groupStack.length > 0 && groupStack[groupStack.length-1] != node.parent.id){
+        groupStack.pop();
+
+      }
+      if(groupStack.length > 0) continue;
+
+      this.#LayerTree.moveNode(node.id, node.isLayer, node.parent.id, destiny_group, position);
+      
+      if(!node.isLayer){
+        // this.#LayerTree.moveNode(node.id, node.isLayer, node.parent.id, destiny_group, position);
+        groupStack.push(node.id);
+      
+      
+      }
+    }
+    this.render();
+
+
+
+  }
+
+
+
   #crGroup(){
     const newGroup = new GroupLogic(this.#Groups_list.length, undefined, 0, null);
     this.#Groups_list.push(newGroup);
@@ -71,7 +102,7 @@ export class new_LayerManager extends UI_Component{
   }
 
   #crLayer(){
-    const layer = new LayerLogic(this.#Layers_list.length, null, 0,{layerPointerDown: (e,i)=>{this.layerPointerDown(e,i)} ,DRAG_BELOW: ()=>{}, DRAG_UPPER: ()=>{}});
+    const layer = new LayerLogic(this.#Layers_list.length, null, 0,{layerPointerDown: (e,i)=>{this.layerPointerDown(e,i)} ,DRAG_BELOW: (destiny, position)=>{this.moveLayers(destiny, position)}, DRAG_UPPER: (destiny, position)=>{this.moveLayers(destiny, position)}});
     
     this.#Layers_list.push(layer);
     
