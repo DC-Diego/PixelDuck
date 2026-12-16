@@ -118,15 +118,16 @@ export class new_LayerManager extends UI_Component{
         groupStack.pop();
 
       }
-      if(groupStack.length > 0) continue;
-
+      if(groupStack.length > 0) {
+        if(!node.isLayer){
+          groupStack.push(node.id);
+        }
+        continue;
+      }
       this.#LayerTree.moveNode(node.id, node.isLayer, node.parent.id, destiny_group, position);
 
       if(!node.isLayer){
-        // this.#LayerTree.moveNode(node.id, node.isLayer, node.parent.id, destiny_group, position);
         groupStack.push(node.id);
-      
-      
       }
     }
     this.render();
@@ -182,13 +183,16 @@ export class new_LayerManager extends UI_Component{
 
     group.setNode(nodeGroup);
 
-    for(let i =0; i < list.length;i++){
-      const node = list[i];
-      this.#LayerTree.moveNode(node.id, node.isLayer, node.parent.id, group.getId(), i)
-      // nodeGroup.appendChildren([node]);
+    this.moveLayers(group.getId(),0);
 
 
-    }
+    // for(let i =0; i < list.length;i++){
+    //   const node = list[i];
+    //   this.#LayerTree.moveNode(node.id, node.isLayer, node.parent.id, group.getId(), i)
+    //   // nodeGroup.appendChildren([node]);
+
+
+    // }
 
 
   }
