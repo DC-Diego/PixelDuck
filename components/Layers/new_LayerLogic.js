@@ -21,7 +21,7 @@ export class LayerLogic{
 
     this.component = new LayerComponent((v)=>this.setName(v), (v)=>this.setVisible(v),(v)=> this.setSelected(v), this.#name, ()=>{this.#DRAG_BELOW()}, ()=>{this.#DRAG_UPPER()});
 
-    this.component.on(this.component.root, "pointerdown", (e)=>{LAYER_MANAGER_EVENTS.layerPointerDown(e,this.#id);});
+    this.component.on(this.component.root, "pointerdown", (e)=>{LAYER_MANAGER_EVENTS.layerPointerDown(e,this.#id, true);});
   }
 
   setNode(node){ this.#node = node;}

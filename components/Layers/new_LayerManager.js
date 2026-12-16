@@ -44,21 +44,36 @@ export class new_LayerManager extends UI_Component{
   }
 
 
-  layerPointerDown( e, position,){
+  PointerDownHandler(e, position, isLayer){
     e.stopPropagation()
-    const layer = this.#Layers_list[position];
     if(this.#SHIFT_PRESSED){
       // SELECIONAR DO ULTIMO SELECIONADO, ATÉ ESSA
 
     }else if(this.#CTRL_PRESSED){
-      layer.setSelected(!layer.getSelected());
+      if(isLayer) this.#Layers_list[position].setSelected(!this.#Layers_list[position].getSelected()) 
+      else this.#Groups_list[position].setSelected(!this.#Groups_list[position].getSelected())
       this.#LAST_SELECTED = position;
 
     }else{
-      // console.log("CHEGUEI", position)
-      
-      this.#ORCHESTRATOR_EVENTS.updateActiveLayer(position);
+      this.deselectAllNodes();
+      if(isLayer){
+        this.layerPointerDown(position);
+      }else{
+        this.groupPointerDown(position);
+      }
     }
+
+  }
+
+
+  groupPointerDown(position){
+  
+    this.#Groups_list[position].setSelected(true);
+    this.#ORCHESTRATOR_EVENTS.updateActiveLayer(-1);
+  }
+
+  layerPointerDown(position){
+    this.#ORCHESTRATOR_EVENTS.updateActiveLayer(position);
   }
 
 
@@ -96,7 +111,8 @@ export class new_LayerManager extends UI_Component{
     const newGroup = new GroupLogic(this.#Groups_list.length, undefined, 0, {
       DRAG_BELOW: (destiny, position)=>{this.moveLayers(destiny, position)}, 
       DRAG_UPPER: (destiny, position)=>{this.moveLayers(destiny, position)},
-      DROP: (destiny, position)=>{this.moveLayers(destiny, position)}
+      DROP: (destiny, position)=>{this.moveLayers(destiny, position)},
+      groupPointerDown:  (e,i, isLayer)=>{this.PointerDownHandler(e,i, isLayer)}
     });
     this.#Groups_list.push(newGroup);
 
@@ -106,7 +122,11 @@ export class new_LayerManager extends UI_Component{
   }
 
   #crLayer(){
-    const layer = new LayerLogic(this.#Layers_list.length, null, 0,{layerPointerDown: (e,i)=>{this.layerPointerDown(e,i)} ,DRAG_BELOW: (destiny, position)=>{this.moveLayers(destiny, position)}, DRAG_UPPER: (destiny, position)=>{this.moveLayers(destiny, position)}});
+    const layer = new LayerLogic(this.#Layers_list.length, null, 0,{
+      layerPointerDown: (e,i, isLayer)=>{this.PointerDownHandler(e,i,isLayer)},
+      DRAG_BELOW: (destiny, position)=>{this.moveLayers(destiny, position)}, 
+      DRAG_UPPER: (destiny, position)=>{this.moveLayers(destiny, position)}
+    });
     
     this.#Layers_list.push(layer);
     
@@ -166,7 +186,7 @@ export class new_LayerManager extends UI_Component{
   }
   #dpLayer(id){
     const original = this.#Layers_list[id];
-    const newLayer = new LayerLogic(this.#Layers_list.length, `${original.getName()} (copy)`  , original.getGroup(), {layerPointerDown: (e,i)=>{this.layerPointerDown(e,i)} ,DRAG_BELOW: ()=>{}, DRAG_UPPER: ()=>{}});
+    const newLayer = new LayerLogic(this.#Layers_list.length, `${original.getName()} (copy)`  , original.getGroup(), {layerPointerDown: (e,i, isLayer)=>{this.PointerDownHandler(e,i, isLayer)} ,DRAG_BELOW: ()=>{}, DRAG_UPPER: ()=>{}});
 
     this.#Layers_list.push(newLayer);
     this.#activeLayers++;
