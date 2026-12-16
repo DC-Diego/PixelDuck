@@ -10,7 +10,9 @@ export class GroupComponent extends UI_Component{
   #SET_LOCKED
   #SET_SELECTED
 
-  constructor(name, set_name, set_visible, set_locked, set_selected, f_bef, f_aft){  
+  #FUNCTION_DROP
+
+  constructor(name, set_name, set_visible, set_locked, set_selected, f_bef, f_aft, f_drop){  
     super(document.createElement("div"));
     this.root.classList.add("group-layer");
     this.root.draggable = true;
@@ -56,11 +58,13 @@ export class GroupComponent extends UI_Component{
     this.#SET_LOCKED = set_locked;
     this.#SET_VISIBLE = set_visible;
     this.#SET_SELECTED = set_selected;
+
+
+    this.#FUNCTION_DROP = f_drop;
   
     this.display = false;
     this.visible = true;
     this.lock = false;
-
 
     this.on(this.btnVisible, "pointerdown",this.btnVisiblePointerDown );
     this.on(this.btnContent, "pointerdown",this.btnContentPointerDown );
@@ -69,10 +73,43 @@ export class GroupComponent extends UI_Component{
     this.on(this.h1, "pointerdown",this.h1PointerDown );
     // this.on(this.h1, "dragover", this.#dragover );
     
-    this.on(this.bottomLayerDrag, "dragover", f_bef );
-    this.on(this.topLayerDrag, "dragover", f_aft );
+    this.on(this.bottomLayerDrag, "drop", (e)=>{this.#root_dragleave(e);f_bef(); } );
+    this.on(this.topLayerDrag, "drop", (e)=>{this.#root_dragleave(e);f_aft();} );
+    this.on(this.root, "drop", this.#root_drop );
+
+    this.on(this.root, "dragover", this.#root_dragover);
+    this.on(this.root, "dragleave", this.#root_dragleave);
+    // this.on(this.root, "drop", this.#root_dragleave);
+  }
+
+
+  #root_drop = (e) => {
+    e.preventDefault();
+
+    if (e.target === this.topLayerDrag ||e.target === this.bottomLayerDrag) return;
+
+    this.#root_dragleave(e);
+    this.#FUNCTION_DROP();
+}
+
+  #root_dragleave = (e)=>{
+    e.preventDefault(); 
+    e.stopPropagation();
+    if (this.root.contains(e.relatedTarget) && !this.GroupLayersArea.contains(e.relatedTarget)) return;
+    this.root.classList.remove("JSLayerDragging")
 
   }
+
+  #root_dragover = (e)=>{
+    e.preventDefault(); 
+    e.stopPropagation();
+    this.root.classList.add("JSLayerDragging")
+
+
+  }
+
+
+
 
   setSelected = (v)=>{
     this.#SET_SELECTED(v);

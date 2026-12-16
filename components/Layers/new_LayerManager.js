@@ -76,7 +76,7 @@ export class new_LayerManager extends UI_Component{
       if(groupStack.length > 0) continue;
 
       this.#LayerTree.moveNode(node.id, node.isLayer, node.parent.id, destiny_group, position);
-      
+
       if(!node.isLayer){
         // this.#LayerTree.moveNode(node.id, node.isLayer, node.parent.id, destiny_group, position);
         groupStack.push(node.id);
@@ -93,7 +93,11 @@ export class new_LayerManager extends UI_Component{
 
 
   #crGroup(){
-    const newGroup = new GroupLogic(this.#Groups_list.length, undefined, 0, null);
+    const newGroup = new GroupLogic(this.#Groups_list.length, undefined, 0, {
+      DRAG_BELOW: (destiny, position)=>{this.moveLayers(destiny, position)}, 
+      DRAG_UPPER: (destiny, position)=>{this.moveLayers(destiny, position)},
+      DROP: (destiny, position)=>{this.moveLayers(destiny, position)}
+    });
     this.#Groups_list.push(newGroup);
 
     return newGroup;

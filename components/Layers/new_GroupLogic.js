@@ -25,7 +25,7 @@ export class GroupLogic {
     // this.#group_id = group_id;
     this.opacity = 100;
     this.isActive = true;
-    this.component = new GroupComponent(this.#name, (name)=>this.setName(name), (v)=>this.setVisible(v), (v)=>this.setLocked(v), this.setSelected, this.#DRAG_BELOW, this.#DRAG_UPPER);
+    this.component = new GroupComponent(this.#name, (name)=>this.setName(name), (v)=>this.setVisible(v), (v)=>this.setLocked(v), this.setSelected, ()=>{this.#DRAG_BELOW()}, ()=>{this.#DRAG_UPPER()}, ()=>{this.#DROP()});
   
   }
   getId(){return this.#id;}
@@ -56,15 +56,21 @@ export class GroupLogic {
   getSelected(){ return this.#isSelected;}
 
   #DRAG_BELOW(){
-    this.#LAYER_MANAGER_EVENTS.DRAG_BELOW(this.#node.getPosition());
+    this.#LAYER_MANAGER_EVENTS.DRAG_BELOW(this.#node.parent.id,this.#node.getPosition());
 
   }
 
   #DRAG_UPPER(){
 
-    this.LAYER_MANAGER_EVENTS.DRAG_UPPER(this.#node.getPosition()+1);
+    this.#LAYER_MANAGER_EVENTS.DRAG_UPPER(this.#node.parent.id,this.#node.getPosition()+1);
   }
+  
+  #DROP(){
+    this.#LAYER_MANAGER_EVENTS.DROP(this.#node.id, this.#node.getChildren().length);
+    
+    console.log("HELLO")
 
+  }
 
 
 
