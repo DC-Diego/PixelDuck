@@ -28,8 +28,8 @@ export class GroupComponent extends UI_Component{
         <use  href="./sources/svg/eye.svg" ></use> 
         <use class="hidden" href="./sources/svg/eyeClose.svg" ></use> 
       </svg></button>
-      <h1 class="hidden9" >${this.#name}</h1>
-      <input class="hidden" value="${this.#name}">
+      <h1 class="hidden9" >${name}</h1>
+      <input class="hidden" value="${name}">
     </div>
   `;
 
@@ -78,7 +78,7 @@ export class GroupComponent extends UI_Component{
     this.#SET_SELECTED(v);
   }
 
-  setItem = (item)=>{
+  appendChild = (item)=>{
     this.GroupLayersArea.appendChild(item);
   }
 

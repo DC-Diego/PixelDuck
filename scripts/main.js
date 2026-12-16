@@ -267,7 +267,9 @@ const removeLayer = (totalLayers)=>{
 btnGroupLayers.addEventListener("pointerdown", ()=>{
   // const group = layerManager.groupLayers();
   const group = newLayerManager.groupSelected();
-  orchestrator.updateActiveLayer(group.getRepresentative().renderableOrder);
+  // orchestrator.updateActiveLayer(group.getRepresentative().renderableOrder);
+  newLayerManager.render();
+
 });
 
 btnDuplicateLayer.addEventListener("pointerdown", ()=>{

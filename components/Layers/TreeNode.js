@@ -17,6 +17,7 @@ export class TreeNode{
 
   appendChildren(children){
     if(this.isLayer) return;
+    console.log(children)
     for(const child of children){
       this.#children.push(child);
       child.setParent(this);

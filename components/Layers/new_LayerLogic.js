@@ -19,7 +19,7 @@ export class LayerLogic{
 
     this.#LAYER_MANAGER_EVENTS = LAYER_MANAGER_EVENTS;
 
-    this.component = new LayerComponent(this.setName, this.setVisible, this.setSelected, this.#name, this.#DRAG_BELOW, this.#DRAG_UPPER);
+    this.component = new LayerComponent((v)=>this.setName(v), (v)=>this.setVisible(v),(v)=> this.setSelected(v), this.#name, this.#DRAG_BELOW, this.#DRAG_UPPER);
 
     this.component.on(this.component.root, "pointerdown", (e)=>{LAYER_MANAGER_EVENTS.layerPointerDown(e,this.#id);});
   }

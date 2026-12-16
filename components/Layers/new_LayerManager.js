@@ -62,7 +62,7 @@ export class new_LayerManager extends UI_Component{
   }
 
   #crGroup(){
-    const newGroup = new GroupLogic(this.#Groups_list.length, null, 0, null);
+    const newGroup = new GroupLogic(this.#Groups_list.length, undefined, 0, null);
     this.#Groups_list.push(newGroup);
 
     return newGroup;
@@ -100,12 +100,16 @@ export class new_LayerManager extends UI_Component{
     const list = this.getSelectedNodes();
 
     const group = this.#crGroup();
-    const nodeGroup = new TreeNode(group.getId(),false, 0);
+    // const nodeGroup = new TreeNode(group.getId(),false, 0);
+    const nodeGroup = this.#LayerTree.insert(group.getId(), false, 0);
+
+
     group.setNode(nodeGroup);
 
     for(let i =0; i < list.length;i++){
       const node = list[i];
-      nodeGroup.appendChildren(node);
+      this.#LayerTree.moveNode(node.id, node.isLayer, node.parent.id, group.getId(), i)
+      // nodeGroup.appendChildren([node]);
 
 
     }
@@ -272,7 +276,7 @@ export class new_LayerManager extends UI_Component{
   render(){
     this.root.innerHTML = "";
     const renderList = this.#LayerTree.flatten(0);
-
+    console.log(renderList);
     const postRender = [];
     for(let i = 1; i < renderList.length;i++){
       const node = renderList[i];
@@ -281,6 +285,7 @@ export class new_LayerManager extends UI_Component{
         if(node.parent.id==0){
           postRender.push(layer.component.root);
         }else{
+          console.log(this.#Groups_list[node.parent.id])
           this.#Groups_list[node.parent.id].component.appendChild(layer.component.root);
         }
       }else{
