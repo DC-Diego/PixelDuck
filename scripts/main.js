@@ -368,7 +368,6 @@ stateManager.subscribe((s)=>{
   newLayerManager.setActiveLayer(s.activeLayer);
   
   pixelDocument.setActiveLayer(s.activeLayer);
-  // layerOpacity.setValue(layerManager.getOpacity());
   layerOpacity.setValue(newLayerManager.getOpacity());
   
   // Render + infos
@@ -380,7 +379,7 @@ stateManager.subscribe((s)=>{
   
   // canvasArea.innerText = layerManager.getData().data;
   // currentCanvas.innerText = layerManager.getData();
-  // TEMPORARY_SETCANVASOPACITY(layerManager.getOpacity());
+  TEMPORARY_SETCANVASOPACITY(newLayerManager.getOpacity());
   
   
   document.getElementById("info-qtdFrames-js").innerText=`Quantidade de frames: ${s.totalFrames}`;
