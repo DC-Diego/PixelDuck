@@ -29,6 +29,7 @@ export class BrushEraserToolBase extends Tools{
   }
 
   pointerMove(x,y){
+    if(this.#lastPixel.x == undefined || this.#lastPixel.y == undefined) this.#lastPixel = {x:x,y:y}; 
     const sx = this.#lastPixel.x;
     const sy = this.#lastPixel.y;
     const dx = x-sx;
@@ -64,7 +65,9 @@ export class BrushEraserToolBase extends Tools{
     };
   }
 
-
+  pointerOut(){
+    this.#lastPixel = {x: undefined,y: undefined}; 
+  }
 
 
 }

@@ -28,21 +28,36 @@ export class Canvas extends UI_Component{
     this.on(this.root, "pointerdown", (e)=>{
       this.root.setPointerCapture(e.pointerId);
       this.isPressing = true;
-      tools.pointerDown(this.#normalizeX(Math.floor(e.offsetX)), this.#normalizeY(Math.floor(e.offsetY)), this) 
+      const x = this.#normalizeX(Math.floor(e.offsetX));
+      const y = this.#normalizeY(Math.floor(e.offsetY));
+      tools.pointerDown(x, y, this); 
     });
     this.on(this.root, "pointermove", (e)=>{
       if(this.isPressing){
-        tools.pointerMove(this.#normalizeX(Math.floor(e.offsetX)), this.#normalizeY(Math.floor(e.offsetY)), this);
+        const x = this.#normalizeX(Math.floor(e.offsetX));
+        const y = this.#normalizeY(Math.floor(e.offsetY));
+        // if(x != undefined && y != undefined){
+        tools.pointerMove(x, y, this);
+
+        // }else{
+        //   tools.pointerOut(x, y, this);
+        // }
       }
     });
     this.on(this.root, "pointerup", (e)=>{
       this.isPressing = false; 
-      tools.pointerUp(this.#normalizeX(Math.floor(e.offsetX)), this.#normalizeY(Math.floor(e.offsetY)), this);
+      const x = this.#normalizeX(Math.floor(e.offsetX));
+      const y = this.#normalizeY(Math.floor(e.offsetY));
+      tools.pointerUp(x, y, this);
     });
     this.on(this.root, "pointerout", (e)=>{
       if(this.isPressing){
-        this.isPressing = false; 
-        tools.pointerUp(this.#normalizeX(Math.floor(e.offsetX)), this.#normalizeY(Math.floor(e.offsetY)), this);
+        this.isPressing = false;
+        const x = this.#normalizeX(Math.floor(e.offsetX));
+        const y = this.#normalizeY(Math.floor(e.offsetY));
+        if(x != undefined && y != undefined){
+          tools.pointerOut(x, y, this);
+        }
       }
     });
     this.setLocked(lock);
@@ -64,12 +79,12 @@ export class Canvas extends UI_Component{
 
   #normalizeX=(x)=>{
     if(x<0) return 0;
-    if(x>=this.width) return this.width-1;
+    if(x>=this.root.width) return this.root.width-1;
     return x;
   }
   #normalizeY=(y)=>{
     if(y<0) return 0;
-    if(y>=this.height) return this.height-1;
+    if(y>=this.root.height) return this.root.height-1;
     return y;
   }
 

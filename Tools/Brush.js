@@ -99,6 +99,9 @@ export class Brush extends BrushEraserToolBase{
   pointerUp=()=>{
     return super.pointerUp();
   }
+  pointerOut=()=>{
+    return super.pointerOut();
+  }
 
 
 

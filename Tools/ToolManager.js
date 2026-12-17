@@ -69,7 +69,6 @@ export class ToolManager{
   setActiveTool = (activeTool)=>{
     this.#toolId = activeTool;
     this.#activeTool = this.#toolsList[activeTool];
-    console.log(this.#activeTool)
     this.#toolChangeService(this.#activeTool.getProperties());
 
   }
@@ -124,6 +123,17 @@ export class ToolManager{
 
       console.log("commit to history");     
     }
+  }
+
+  pointerOut = (x,y, options)=>{
+    if(this.#activeTool.isCanvasModifyTool == false){
+      this.#activeTool.pointerOut(x,y, options);
+    }else{ 
+      this.#action.actionName = this.#toolId;
+      const returnedAction = this.#activeTool.pointerOut(x,y, options);
+      // this.#action.changes.modifiedPixels.push(returnedAction);
+    }
+
   }
 
   #updateProperties=(props)=>{

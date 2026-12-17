@@ -17,4 +17,5 @@ export class Tools{
   pointerDown(){}
   pointerMove(){}
   pointerUp(){}
+  pointerOut(){}
 };
