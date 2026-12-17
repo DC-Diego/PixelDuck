@@ -20,6 +20,7 @@ export class new_LayerManager extends UI_Component{
   #ORCHESTRATOR_EVENTS;
 
   #ACTIVE_LAYER = -1;
+  #ACTIVE_GROUP = -1;
   #LAST_SELECTED = -1;
 
   #activeLayers = 0;
@@ -69,9 +70,9 @@ export class new_LayerManager extends UI_Component{
   setActiveLayer(i){
     console.log(this.#ACTIVE_LAYER, i);
     if(this.#ACTIVE_LAYER != -1) this.#Layers_list[this.#ACTIVE_LAYER].component.root?.classList.remove('active');
+    this.#ACTIVE_LAYER = i;
     if(i != -1){
       this.deselectAllNodes();
-      this.#ACTIVE_LAYER = i;
       this.#Layers_list[i].component.root.classList.add('active');
       this.#Layers_list[i].setSelected(true);
     }    
@@ -101,8 +102,9 @@ export class new_LayerManager extends UI_Component{
 
 
   groupPointerDown(position){
-  
     this.#Groups_list[position].setSelected(true);
+    this.#ACTIVE_GROUP = position;
+    console.log("GR: ", position)
     this.#ORCHESTRATOR_EVENTS.updateActiveLayer(-1);
   }
 
@@ -155,7 +157,6 @@ export class new_LayerManager extends UI_Component{
     const layer = new LayerLogic(this.#Layers_list.length, null, 0, this.#LAYER_FUNCTIONS);
     
     this.#Layers_list.push(layer);
-    
     
     let node;
     if(this.#activeLayers == 0){
@@ -283,6 +284,33 @@ export class new_LayerManager extends UI_Component{
   }
 
 
+  
+  getOpacity(){
+    let i = this.#ACTIVE_LAYER !== -1? this.#ACTIVE_LAYER : -1;
+    if(i !== -1){
+      return this.#Layers_list[i].getOpacity();
+    }
+    i = this.#ACTIVE_GROUP !== -1? this.#ACTIVE_GROUP: -1;
+    if(i !== -1){
+      return this.#Groups_list[i].getOpacity();
+    }
+    return NaN;
+
+  }
+
+  setOpacity(v){
+    const list  = this.getSelectedNodes();
+    for(let i =0; i < list.length;i++){
+      const node = list[i];
+
+      if(node.isLayer){
+        this.#Layers_list[node.id].setOpacity(v);
+      }else{
+        this.#Groups_list[node.id].setOpacity(v);
+      }
+
+    }
+  }
 
   getSelectedNodes(){
     const list = this.#LayerTree.flatten(0);

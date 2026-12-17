@@ -8,8 +8,7 @@ export class GroupLogic {
   #node;
   #name; #visible; #locked;
   #isSelected;
-
-
+  #opacity;
   constructor(id, name = null, group_id, LAYER_MANAGER_EVENTS){
     this.#id = id;
 
@@ -23,7 +22,7 @@ export class GroupLogic {
     
 
     // this.#group_id = group_id;
-    this.opacity = 100;
+    this.#opacity = 100;
     this.isActive = true;
     this.component = new GroupComponent(this.#name, (name)=>this.setName(name), (v)=>this.setVisible(v), (v)=>this.setLocked(v), this.setSelected, ()=>{this.#DRAG_BELOW()}, ()=>{this.#DRAG_UPPER()}, ()=>{this.#DROP()});
     this.component.on(this.component.root, "pointerdown", (e)=>{LAYER_MANAGER_EVENTS.groupPointerDown(e,this.#id, false);});
@@ -33,6 +32,10 @@ export class GroupLogic {
 
   setNode(node){ this.#node = node;}
   getNode(){return this.#node;}
+
+  setOpacity(v){ this.#opacity =v;}
+  getOpacity(){ return this.#opacity;}
+
 
   getGroup(){return this.#node.parent.id}
 

@@ -214,7 +214,7 @@ const currentFrame = new Stepper(document.getElementById("currentFrame"),1 ,1, t
 
 const startingFrame = new Stepper(document.getElementById("starterFrame"), 1,1, false, orchestrator.updateStartFrame );
 const layerOpacity = new Stepper(document.getElementById("opacity"), 1,0.5, true, (e)=>{ 
-  // layerManager.setOpacity(e);
+  newLayerManager.setOpacity(e)
   TEMPORARY_SETCANVASOPACITY(e);
 
 });
@@ -241,7 +241,6 @@ const btnGroupLayers = document.getElementById("btn-group-layers");
 
 const createLayer = (position, totalLayers)=>{
   if(totalLayers == 0) position = 0
-  // layerManager.createLayer(position);
   const layer = newLayerManager.createLayer();
   data.newLayer();
   orchestrator.updateActiveAndTotal(layer.getId(), newLayerManager.getTotalLayers());
@@ -255,7 +254,6 @@ const duplicateLayer = (position, totalLayers)=>{
 }
 
 const removeLayer = (totalLayers)=>{
-  // layerManager.removeLayer();
   newLayerManager.removeSelected()
   orchestrator.updateActiveAndTotal(-1, newLayerManager.getTotalLayers());
 
@@ -265,7 +263,6 @@ const removeLayer = (totalLayers)=>{
 }
 
 btnGroupLayers.addEventListener("pointerdown", ()=>{
-  // const group = layerManager.groupLayers();
   const group = newLayerManager.groupSelected();
   // orchestrator.updateActiveLayer(group.getRepresentative().renderableOrder);
   newLayerManager.render();
@@ -368,11 +365,11 @@ stateManager.subscribe((s)=>{
   // layer update 
   console.log(data)
 
-  // layerManager.setActiveLayer(s.activeLayer);
   newLayerManager.setActiveLayer(s.activeLayer);
   
   pixelDocument.setActiveLayer(s.activeLayer);
   // layerOpacity.setValue(layerManager.getOpacity());
+  layerOpacity.setValue(newLayerManager.getOpacity());
   
   // Render + infos
   timeline.setFrameById(s.currentFrame);

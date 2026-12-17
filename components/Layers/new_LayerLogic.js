@@ -7,6 +7,7 @@ export class LayerLogic{
   #LAYER_MANAGER_EVENTS;
   #isSelected;
 
+  #opacity
   constructor(id, name = null, group_id = 0, LAYER_MANAGER_EVENTS){
     this.#id = id;
     this.#name = (name==null)?`Layer ${id}`:name;
@@ -14,7 +15,7 @@ export class LayerLogic{
     this.#lock = false;
     this.#isSelected = false;
     this.#group_id = group_id;
-    this.opacity = 100;
+    this.#opacity = 100;
     this.isActive = true;
 
     this.#LAYER_MANAGER_EVENTS = LAYER_MANAGER_EVENTS;
@@ -23,6 +24,10 @@ export class LayerLogic{
 
     this.component.on(this.component.root, "pointerdown", (e)=>{LAYER_MANAGER_EVENTS.layerPointerDown(e,this.#id, true);});
   }
+
+
+  setOpacity(v){ this.#opacity =v;}
+  getOpacity(){ return this.#opacity;}
 
   setNode(node){ this.#node = node;}
   getNode(){return this.#node;}
