@@ -6,6 +6,9 @@ export class Canvas extends UI_Component{
   #context; #isLocked = false; #color = "#000000";
   #tools;
 
+  #WIDTH;
+  #HEIGHT;
+
   isDraw = true;
   isPressing = false;
 
@@ -16,6 +19,9 @@ export class Canvas extends UI_Component{
     this.root.height = height;
     // this.root.style.imageRendering = "pixelated";
     
+    this.#WIDTH = width;
+    this.#HEIGHT = height;
+
     this.root.style.width = width+"px";
     this.root.style.height = height+"px";
     this.root.style.scale = 10;
@@ -105,6 +111,13 @@ export class Canvas extends UI_Component{
     this.#context.putImageData(data,0,0);
   }
 
+  drawImage(image, x,y){
+    this.#context.drawImage(image,x,y);
+
+
+  }
+
+
   draw = (x, y, c = "#000000")=>{
     if(x < 0 || y < 0){
       throw console.error("Error, X and Y must be higher than zero: x: "+x+" y: "+y);
@@ -126,7 +139,10 @@ export class Canvas extends UI_Component{
     this.#context.closePath();
   }
 
+  clearCanvas(){
+    this.#context.clearRect(0,0, this.#WIDTH, this.#HEIGHT);
 
+  }
 
 
 

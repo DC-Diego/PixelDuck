@@ -419,6 +419,9 @@ export class new_LayerManager extends UI_Component{
 
   }
 
+  getAllNodes(){
+    return this.#LayerTree.flatten(0);
+  }
 
 
 

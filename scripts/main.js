@@ -367,13 +367,17 @@ stateManager.subscribe((s)=>{
 
   newLayerManager.setActiveLayer(s.activeLayer);
   
-  pixelDocument.setActiveLayer(s.activeLayer);
+  //pixelDocument.setActiveLayer(s.activeLayer);
   layerOpacity.setValue(newLayerManager.getOpacity());
   
   // Render + infos
   timeline.setFrameById(s.currentFrame);
-  pixelDocument.setActiveFrame(s.currentFrame);
+//  pixelDocument.setActiveFrame(s.currentFrame);
+  pixelDocument.setFrameAndLayer(s.currentFrame, s.activeLayer);
   
+  render.renderLayers(newLayerManager.getAllNodes(), data.getFrameData(s.currentFrame) , s.activeLayer);
+
+
   // PROBLEM: maybe its useless, data only to render on canvas
   // layerManager.setLayersData(data.getFrameData(s.currentFrame));
   

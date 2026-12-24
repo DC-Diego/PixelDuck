@@ -32,7 +32,9 @@ class Frame{
   
   newLayer(){
     let i = this.#frameId+"_"+this.#Layers.length;
-    this.#Layers.push({left: 0, top: 0, data: [i,i,i]});
+    // this.#Layers.push({left: 0, top: 0, data: [i,i,i]});
+    this.#Layers.push({left: 0, top: 0, data: null});
+  // }
   }
 
 }

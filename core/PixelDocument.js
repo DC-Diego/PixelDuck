@@ -8,8 +8,8 @@ export class PixelDocument {
   #activeFrame = 0;
   #activeLayer = 0;
 
-  #activeFrame_ref = null;
-  #activeLayer_ref = null;
+  #frame = null;
+  #layer = null;
   #PixelMatrix = null;
 
   #WIDTH = 0; // cols -> y
@@ -49,6 +49,9 @@ export class PixelDocument {
 
 
   #setPixelMatrix(layerData){
+    if(layerData == null) this.#PixelMatrix = new Uint8ClampedArray(this.#WIDTH*this.#HEIGHT*4);
+    else this.#PixelMatrix = layerData.data;
+
     // console.log(layerData);
     // console.log(new Error().stack);
 
@@ -82,6 +85,7 @@ export class PixelDocument {
       const result = pixels[i].after; 
       this.drawPixel(x,y,result, false);
     }
+    // console.log(this.getImageData());
   }
 
 
@@ -98,6 +102,18 @@ export class PixelDocument {
   getImageData(){
     return new ImageData(this.#PixelMatrix, this.#WIDTH, this.#HEIGHT)
 
+  }
+
+
+  setFrameAndLayer(frame_id, layer_id){
+    // console.log(this.#PixelMatrix)
+    // console.log(this.getImageData());
+    if(this.#layer != null) this.#layer.data = this.getImageData();
+
+    this.#activeFrame = frame_id;
+    this.#activeLayer = layer_id;
+
+    this.#reloadRefs()
   }
 
   setActiveFrame(id){
@@ -124,24 +140,24 @@ export class PixelDocument {
   }
 
   getActiveFrame_ref(){
-    return this.#activeFrame_ref;
+    return this.#frame;
   }
 
   getActiveLayer_ref(){
-    return this.#activeLayer_ref;
+    return this.#layer;
   }
 
   getLayersData(){
-    return this.#activeFrame_ref.getContent();
+    return this.#frame.getContent();
   }
 
   #reloadRefs(){
     // return
     if(this.#activeFrame == -1 || this.#activeLayer == -1) return;
-    this.#activeFrame_ref = this.#data.getFrameById(this.#activeFrame);
+    this.#frame = this.#data.getFrameById(this.#activeFrame);
 
-    this.#activeLayer_ref = this.#activeFrame_ref.getLayer(this.#activeLayer);
-    this.#setPixelMatrix(this.#activeLayer_ref.data);
-
+    this.#layer = this.#frame.getLayer(this.#activeLayer);
+    this.#setPixelMatrix(this.#layer.data);
+    console.log(this.#layer, this.#frame)
   }
 }
