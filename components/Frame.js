@@ -13,7 +13,7 @@ class Frame{
 
 
   setContent(content){
-    this.#Layers = JSON.parse(JSON.stringify(content));
+    this.#Layers = content;
   }
 
   getContent(){
@@ -33,7 +33,7 @@ class Frame{
   newLayer(){
     let i = this.#frameId+"_"+this.#Layers.length;
     // this.#Layers.push({left: 0, top: 0, data: [i,i,i]});
-    this.#Layers.push({left: this.#Layers.length, top: 0, data: null});
+    this.#Layers.push({left: 0, top: 0, data: null});
   // }
   }
 

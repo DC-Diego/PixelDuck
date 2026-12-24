@@ -48,7 +48,6 @@ export class Render{
     tempCanvas.height = imageData.height;
 
     const tempCtx = tempCanvas.getContext("2d");
-
     tempCtx.putImageData(imageData, 0, 0);
     return tempCanvas;
   }
@@ -65,9 +64,6 @@ export class Render{
 
   renderLayers(orderList, dataList, activeLayer){
     let canvasId = this.canvasListEnum.BEFORE;
-    console.log(orderList)
-    console.log(dataList)
-    console.log(activeLayer)
     this.clearAllLayers();
     
     for (let i = 0; i < orderList.length; i++) {
@@ -77,12 +73,10 @@ export class Render{
       if(e.data == null) continue;
       if(id == activeLayer){ 
         canvasId = this.canvasListEnum.CURRENT;
-        console.log("CHANGE TO CURRENT")
       } else if (canvasId == 1 && id != activeLayer){
         canvasId = this.canvasListEnum.AFTER; 
-        console.log("CHANGE TO AFTER")};
+      };
       this.#canvasList[canvasId].drawImage(this.imageDataBuffer(e.data),0,0);
-      console.log("RENDER: ",canvasId, id)
     }
 
 

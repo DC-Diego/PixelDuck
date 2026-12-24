@@ -36,10 +36,34 @@ class Data{
 
   duplicateFrame(position, totalLayers){
     const id = this.newFrame(position, totalLayers);
-    this.#frameData[id].setContent( this.#frameData[this.getPosition(position-1)].getContent() );
+    this.#frameData[id].setContent( this.duplicateFrameContent(this.#frameData[this.getPosition(position-1)].getContent()) );
     return id;
   }
 
+  duplicateFrameContent(content){
+    const s =[] 
+    for (let i = 0; i < content.length; i++) {
+      const info = content[i];
+      let img2 = null;
+      if(info.data !== null){
+        img2 = new ImageData(
+          info.data.data.slice(),
+          info.data.width,
+          info.data.height
+        );
+      } 
+      
+      s.push({
+        left: info.left,
+        top: info.top,
+        data: img2
+      });
+    }
+    return s;
+  }
+      
+      
+      
   newFrame(position, totalLayers){
     const id = Data.#frameQtd;
     const frame = new Frame(id, totalLayers);

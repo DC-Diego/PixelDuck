@@ -85,7 +85,7 @@ export class PixelDocument {
       const result = pixels[i].after; 
       this.drawPixel(x,y,result, false);
     }
-    // console.log(this.getImageData());
+    
   }
 
 
@@ -106,13 +106,16 @@ export class PixelDocument {
 
 
   setFrameAndLayer(frame_id, layer_id){
-    // console.log(this.#PixelMatrix)
-    // console.log(this.getImageData());
-    if(this.#layer != null) this.#layer.data = this.getImageData();
+    
+    if(this.#layer == null){
+      this.#reloadRefs();
+    }
 
+    this.#layer.data = this.getImageData();
+    
     this.#activeFrame = frame_id;
     this.#activeLayer = layer_id;
-
+    
     this.#reloadRefs()
   }
 
@@ -122,8 +125,6 @@ export class PixelDocument {
   }
 
   setActiveLayer(id){
-    // console.log("AAAAAAAAAAA   "+id)
-    // console.log(this.#data)
     this.#activeLayer = id;
   }
 
@@ -158,6 +159,5 @@ export class PixelDocument {
 
     this.#layer = this.#frame.getLayer(this.#activeLayer);
     this.#setPixelMatrix(this.#layer.data);
-    console.log(this.#layer, this.#frame)
   }
 }

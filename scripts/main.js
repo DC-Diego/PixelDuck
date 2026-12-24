@@ -146,7 +146,6 @@ moveHandTool.addEventListener("pointerdown", ()=>{
 bucketFillTool.addEventListener("pointerdown", ()=>{
   toolManager.setActiveTool(ToolManager.Tools.BUCKET_FILL);
   mainViewport.style.cursor="default";  
-  console.log("CHAMOu")
   
 });
 ////////////////// TEMPORARY, UNTIL TOOLS CLASS/DOCUMENT!!!
