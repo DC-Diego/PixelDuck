@@ -24,7 +24,7 @@ export class LayerComponent extends UI_Component{
         <use href="./sources/svg/eye.svg" ></use> 
         <use class="hidden" href="./sources/svg/eyeClose.svg" ></use> 
       </svg></button>
-    <div class="layer-image"><img src="sources/logo.png" alt=""></div>  
+    <div class="layer-image"><img src="" alt=""></div>  
     <h1 class="hidden1" > ${name}</h1>
     <input class="hidden" value="${name}" >
     </div>
@@ -35,6 +35,7 @@ export class LayerComponent extends UI_Component{
     this.button = this.root.querySelector("button");
     this.visible = true;
     this.clickTimeout = null;
+    this.imageThumb = this.root.querySelector("img");
     
     this.topLayerDrag =  this.root.querySelector(".js-upper-layer-drag");
     this.bottomLayerDrag = this.root.querySelector(".js-bottom-layer-drag");
@@ -98,6 +99,19 @@ export class LayerComponent extends UI_Component{
     this.toggleVisible();
   }
 
+  setImageThumb(thumb){
+    URL.revokeObjectURL(this.imageThumb.src);
+    const canvas = document.createElement("canvas");
+    canvas.width = thumb.width;
+    canvas.height = thumb.height;
+
+    const ctx = canvas.getContext("2d");
+    ctx.putImageData(thumb, 0, 0);
+
+    canvas.toBlob((blob) => {
+        this.imageThumb.src = URL.createObjectURL(blob);
+    }, "image/png");
+  }
 
   setSelected = (v)=>{
     this.#SET_SELECTED(v);

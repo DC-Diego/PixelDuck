@@ -226,7 +226,7 @@ onionSkinOptions.addEventListener('pointerdown', ()=>{
   renderComponent(document.body, confirmDialog('Onion Skin', 'Advanced options'));  
 })
 
-const playSpeed= new Stepper(document.getElementById("playSpeed"), 1, 0.85, false, orchestrator.updateSpeed);
+const playSpeed= new Stepper(document.getElementById("playSpeed"), 0.01, 0.85, false, orchestrator.updateSpeed);
 const loopCombo = new ComboBox(document.getElementById("loopingMode"), ["Play once", "Playback", "Ping-Pong"], orchestrator.updateLoopingType);
 const FPSinput = new PresetInput(document.getElementById("FPSset"), ["24", "48", "60", "120"], orchestrator.updateFPS);
 
@@ -374,8 +374,11 @@ stateManager.subscribe((s)=>{
 //  pixelDocument.setActiveFrame(s.currentFrame);
   pixelDocument.setFrameAndLayer(s.currentFrame, s.activeLayer);
   
-  render.renderLayers(newLayerManager.getAllNodes(), data.getFrameData(s.currentFrame) , s.activeLayer);
-
+  const layerNodes = newLayerManager.getAllNodes();
+  const frameData = data.getFrameData(s.currentFrame);
+  
+  render.renderLayers(layerNodes, frameData , s.activeLayer);
+  newLayerManager.setLayersImageThumb(layerNodes, frameData);
 
   // PROBLEM: maybe its useless, data only to render on canvas
   // layerManager.setLayersData(data.getFrameData(s.currentFrame));

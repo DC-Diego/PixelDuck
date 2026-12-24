@@ -423,6 +423,20 @@ export class new_LayerManager extends UI_Component{
     return this.#LayerTree.flatten(0);
   }
 
+  setLayersImageThumb(orderList, dataList){
+    
+    for (let i = 0; i < orderList.length; i++) {
+      if(orderList[i].isLayer === false) continue;
+      const id = orderList[i].id;     
+      const e = dataList[id];
+      if(e.data == null) continue;
+      console.log(this.#Layers_list[id])
+      this.#Layers_list[id].component.setImageThumb(e.data,0,0)
+    }
+
+
+  }
+
 
 
 
