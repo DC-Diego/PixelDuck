@@ -104,17 +104,17 @@ function renderComponent(parent, child){
 canvasArea.style.width = `${10*WIDTH}px`;
 canvasArea.style.height = `${10*HEIGHT}px`;
 
-const currentCanvas = new Canvas(WIDTH, HEIGHT, false, toolManager);
-const beforeCanvas = new Canvas(WIDTH, HEIGHT, true, toolManager);
-const afterCanvas = new Canvas(WIDTH, HEIGHT, true, toolManager);
-const onion_beforeCanvas = new Canvas(WIDTH, HEIGHT, true, toolManager);
-const onion_nextCanvas = new Canvas(WIDTH, HEIGHT, true, toolManager);
+const currentCanvas = new Canvas(WIDTH, HEIGHT, false, toolManager, "currentCanvas");
+const beforeCanvas = new Canvas(WIDTH, HEIGHT, true, toolManager, "beforeCanvas");
+const afterCanvas = new Canvas(WIDTH, HEIGHT, true, toolManager, "afterCanvas");
+const onion_beforeCanvas = new Canvas(WIDTH, HEIGHT, true, toolManager, "onion_beforeCanvas");
+const onion_nextCanvas = new Canvas(WIDTH, HEIGHT, true, toolManager, "onion_nextCanvas");
 
-canvasArea.appendChild(onion_nextCanvas.root);
-canvasArea.appendChild(onion_beforeCanvas.root);
-canvasArea.appendChild(afterCanvas.root);
-canvasArea.appendChild(currentCanvas.root);
 canvasArea.appendChild(beforeCanvas.root);
+canvasArea.appendChild(currentCanvas.root);
+canvasArea.appendChild(afterCanvas.root);
+canvasArea.appendChild(onion_beforeCanvas.root);
+canvasArea.appendChild(onion_nextCanvas.root);
 
 const render = new Render(beforeCanvas, currentCanvas, afterCanvas, onion_beforeCanvas, onion_nextCanvas);
 

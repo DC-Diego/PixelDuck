@@ -64,7 +64,7 @@ export class Render{
   }
 
   renderLayers(orderList, dataList, activeLayer){
-    let canvasId = 0
+    let canvasId = this.canvasListEnum.BEFORE;
     console.log(orderList)
     console.log(dataList)
     console.log(activeLayer)
@@ -75,10 +75,14 @@ export class Render{
       const id = orderList[i].id;     
       const e = dataList[id];
       if(e.data == null) continue;
-      if(id == activeLayer) canvasId = 1;
-      else if (canvasId == 1 && id != activeLayer) canvasId = 2;
+      if(id == activeLayer){ 
+        canvasId = this.canvasListEnum.CURRENT;
+        console.log("CHANGE TO CURRENT")
+      } else if (canvasId == 1 && id != activeLayer){
+        canvasId = this.canvasListEnum.AFTER; 
+        console.log("CHANGE TO AFTER")};
       this.#canvasList[canvasId].drawImage(this.imageDataBuffer(e.data),0,0);
-      console.log(canvasId)
+      console.log("RENDER: ",canvasId, id)
     }
 
 

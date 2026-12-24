@@ -12,9 +12,10 @@ export class Canvas extends UI_Component{
   isDraw = true;
   isPressing = false;
 
-  constructor(width, height, lock, tools){
+  constructor(width, height, lock, tools, extra = null){
     super(document.createElement("canvas"));
     this.root.classList.add("canvas_js");
+    this.root.classList.add(extra);
     this.root.width = width;
     this.root.height = height;
     // this.root.style.imageRendering = "pixelated";
