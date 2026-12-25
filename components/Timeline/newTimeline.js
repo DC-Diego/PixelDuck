@@ -46,7 +46,7 @@ class New_Timeline extends UI_Component{
   #crFrame(position, id){
     const frameState = {
       id: id,
-      isSelected: true,
+      isSelected: false,
       position: position,
     }
 
@@ -86,6 +86,7 @@ class New_Timeline extends UI_Component{
 
   duplicateFrame(duplicationFunction){
     const selected = this.getSelectedFrames();
+    this.deselectAllFrames();
     const result = [];
     for (let i = selected.length-1; i >=0 ; i--) {
       const frameState = selected[i];
@@ -98,6 +99,7 @@ class New_Timeline extends UI_Component{
 
   removeFrame(){
     const selected = this.getSelectedFrames();
+    this.deselectAllFrames();
     const result = []; 
     for (let i = selected.length-1; i >=0 ; i--) {
       const frameState = selected[i];
@@ -141,6 +143,47 @@ class New_Timeline extends UI_Component{
     }
 
   }
+  setStartFrame(v){
+    this.#properties.start_frame = v;
+  }
+  setEndFrame(v){
+    this.#properties.end_frame = v;
+  }
+
+  setLoopingType(v){
+    this.#properties.loopingType = v;
+
+  }
 
 
+  
+  vel = 1;
+  animation = ()=>{
+    switch (this.#properties.loopingType) {
+      case 0: //"Play once"
+        if(this.#properties.currentFrame >= this.#properties.end_frame) {
+          return
+          
+        }
+        break;
+      case 1: //"Playback"
+        if(this.#properties.currentFrame >= this.#properties.end_frame){
+          this.#CALLBACKS.updateCurrentFrame(this.#properties.start_frame);
+          return;
+        }
+
+
+        break;
+      case 2: //"Ping-Pong"
+        if(this.#properties.end_frame == this.#properties.start_frame)   return
+        else if(this.#properties.currentFrame >= this.#properties.end_frame || this.#properties.currentFrame <= this.#properties.start_frame) {
+          this.vel *=-1;
+        }
+        break;
+            
+      default:
+        break;
+    }
+    this.#CALLBACKS.updateCurrentFrame(this.#activeID<this.#startFrame?this.#startFrame:this.#activeID+this.vel);
+  }
 }

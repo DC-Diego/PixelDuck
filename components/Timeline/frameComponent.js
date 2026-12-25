@@ -3,11 +3,22 @@ import { UI_Component } from "../UI/UI_Component.js";
 class FrameComponent extends UI_Component{
 
   #frameState;
+  #before
+  #after
+
   constructor(frameState, TIMELINE_EVENTS = null){
     super(document.createElement('div'));
     this.root.classList.add("Frame");
     this.#frameState = frameState;
 
+    this.#before = document.createElement("div")
+    this.#before.classList.add("js-frame-markers");
+    this.#before.style.left = '-15%';
+    this.#after = document.createElement("div")
+    this.#after.classList.add("js-frame-markers");
+    this.#after.style.right = '-15%';
+    this.root.appendChild(this.#before);
+    this.root.appendChild(this.#after);
     // this.on(this.root,'dragstart', (e)=>TIMELINE_EVENTS.dragstart(e))
     // this.on(this.root,'dragstart', ()=>)
     // this.on(this.root,'dragstart', ()=>)
@@ -16,7 +27,24 @@ class FrameComponent extends UI_Component{
     // frame.addEventListener('dragstart', (e)=>this.#dragStartFrame(e, position));
     // frame.addEventListener('dragend', this.#dragEndFrame)
     // frame.addEventListener('pointerdown', ()=>this.#orchestratorFuncs.updateCurrentFrame(id) );
-  
+  /**
+   * 
+   * 
+    BEFORE:
+      position: absolute;
+      border: 2px red dashed;
+      width: 10px;
+      height: 100%;
+      left: -15%;
+
+    AFTER:
+      border: red 2px dashed;
+      width: 10px;
+      position: absolute;
+      height: 100%;
+      right: -15%;
+   * 
+  */
   }
 
   getFrameState(){
