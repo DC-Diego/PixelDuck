@@ -36,9 +36,6 @@ class Frame{
       top: info.top,
       data: img2
     });
-    // let i = JSON.parse(JSON.stringify(this.#Layers[target]));
-    // this.#Layers.push(i);
-    // console.log(this.#Layers)
   }
 
   getLayer(index){
@@ -46,10 +43,7 @@ class Frame{
   }
   
   newLayer(){
-    let i = this.#frameId+"_"+this.#Layers.length;
-    // this.#Layers.push({left: 0, top: 0, data: [i,i,i]});
     this.#Layers.push({left: 0, top: 0, data: null});
-  // }
   }
 
 }
