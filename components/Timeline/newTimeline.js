@@ -41,11 +41,13 @@ class New_Timeline extends UI_Component{
     this.#Frames_list[frame].setActive(true);
   }
 
-  createFrames = (position, id)=>{
+
+
+  #crFrame(position, id){
     const frameState = {
       id: id,
       isSelected: true,
-      position: this.#properties.currentFrame+1,
+      position: position,
     }
 
     this.#Frames_state.push(frameState);
@@ -55,7 +57,12 @@ class New_Timeline extends UI_Component{
         
         });
     this.#Frames_list.push(frame);
-    
+    return frame;
+  }
+
+  createFrames = (id)=>{
+    return this.#crFrame( this.#properties.currentFrame+1,id)
+
   }
 
   #framePointerDown(e, frameState){
@@ -76,6 +83,29 @@ class New_Timeline extends UI_Component{
 
   }
 
+
+  duplicateFrame(duplicationFunction){
+    const selected = this.getSelectedFrames();
+    const result = [];
+    for (let i = selected.length-1; i >=0 ; i--) {
+      const frameState = selected[i];
+      const newId = duplicationFunction(frameState.id);
+      const dup_frame = this.#crFrame( frameState.position+1, newId);
+      result.push(dup_frame.getFrameState());
+    }
+    return result;
+  }
+
+  removeFrame(){
+    const selected = this.getSelectedFrames();
+    const result = []; 
+    for (let i = selected.length-1; i >=0 ; i--) {
+      const frameState = selected[i];
+      const rem_frame = this.#Frames_state.splice(frameState.position,1)[0];
+      result.push(rem_frame);
+    }
+    return result;
+  }
 
 
 
