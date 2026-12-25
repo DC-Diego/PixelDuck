@@ -21,9 +21,24 @@ class Frame{
   }
 
   duplicateLayer(target){
-    let i = JSON.parse(JSON.stringify(this.#Layers[target]));
-    this.#Layers.push(i);
-
+    let img2 = null;
+    const info = this.#Layers[target];
+    if(info.data !== null){
+        img2 = new ImageData(
+          info.data.data.slice(),
+          info.data.width,
+          info.data.height
+        );
+      } 
+      
+    this.#Layers.push({
+      left: info.left,
+      top: info.top,
+      data: img2
+    });
+    // let i = JSON.parse(JSON.stringify(this.#Layers[target]));
+    // this.#Layers.push(i);
+    // console.log(this.#Layers)
   }
 
   getLayer(index){

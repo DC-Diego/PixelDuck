@@ -104,7 +104,6 @@ export class new_LayerManager extends UI_Component{
   groupPointerDown(position){
     this.#Groups_list[position].setSelected(true);
     this.#ACTIVE_GROUP = position;
-    console.log("GR: ", position)
     this.#ORCHESTRATOR_EVENTS.updateActiveLayer(-1);
   }
 
@@ -179,8 +178,6 @@ export class new_LayerManager extends UI_Component{
   }
 
   groupSelected(){
-    const list = this.getSelectedNodes();
-
     const group = this.#crGroup();
     // const nodeGroup = new TreeNode(group.getId(),false, 0);
     const nodeGroup = this.#LayerTree.insert(group.getId(), false, 0);
@@ -430,7 +427,6 @@ export class new_LayerManager extends UI_Component{
       const id = orderList[i].id;     
       const e = dataList[id];
       if(e.data == null) continue;
-      console.log(this.#Layers_list[id])
       this.#Layers_list[id].component.setImageThumb(e.data,0,0)
     }
 
