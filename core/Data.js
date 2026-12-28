@@ -13,12 +13,14 @@ class Data{
   }
 
   getFrameById(id){
+    return this.#frameData[id];
     const position = this.#renderableFrames[id].position;
 
     return this.#frameData[position];
 
   }
   getFrameData(id){
+    return this.#frameData[id].getContent()
     // console.log(this.#frameData)
     return this.getFrameById(id).getContent();
 

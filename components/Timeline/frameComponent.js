@@ -30,6 +30,7 @@ class FrameComponent extends UI_Component{
 
     this.#TIMELINE_EVENTS = TIMELINE_EVENTS;
     
+    this.#frameTag.innerText = "FRA: "+this.#frameState.id
     this.on(this.root, 'pointerdown', (e)=>this.#TIMELINE_EVENTS.pointerDown(e, this.#frameState) );
 
     // this.on(this.root,'dragstart', (e)=>TIMELINE_EVENTS.dragstart(e))
@@ -70,6 +71,7 @@ class FrameComponent extends UI_Component{
   }
 
   setTag(v){
+    return;
     this.#frameTag.innerText = v;
   }
 

@@ -22,6 +22,7 @@ export class New_Timeline extends UI_Component{
     end_frame: 0
   }
 
+  #activeID= 0;
   #CALLBACKS = null;
 
   constructor(root, frameArea, CALLBACKS){
@@ -35,14 +36,19 @@ export class New_Timeline extends UI_Component{
 
  
   setCurrentFrame(frame){
-    this.#Frames_list[this.#properties.currentFrame].setActive(false);
+
+    this.#Frames_list[this.#activeID].setActive(false);
     this.#properties.currentFrame = frame;
-    console.log(frame)
     this.deselectAllFrames();
-    const frameState = this.#Frames_list[frame].getFrameState();
+    // const frameState = this.#Frames_list[frame].getFrameState();
     // frameState.isSelected = true;
-    this.#Frames_list[frame].setActive(true);
-    this.#Frames_list[frame].setSelected(true);
+    const id = this.#Frames_state[frame].id;
+    this.#activeID = id;
+
+    this.#Frames_list[id].setActive(true);
+    this.#Frames_list[id].setSelected(true);
+
+    return id;
   }
 
 
@@ -54,7 +60,8 @@ export class New_Timeline extends UI_Component{
       position: position,
     }
 
-    this.#Frames_state.push(frameState);
+    // this.#Frames_state.push(frameState);
+    this.#Frames_state.splice(position,0,frameState);
     const frame = new FrameComponent(frameState, 
         {
           pointerDown: (e, frameState)=>this.#framePointerDown(e,frameState)
@@ -64,8 +71,12 @@ export class New_Timeline extends UI_Component{
     return frame;
   }
 
-  createFrames = (id)=>{
-    return this.#crFrame( this.#properties.currentFrame+1,id)
+  createFrames = (position, id)=>{
+    
+    const frame = this.#crFrame( position,id);
+    this.solveFramePositions();
+    return frame;
+    // return this.#crFrame( this.#properties.currentFrame+1,id)
 
   }
 
@@ -81,7 +92,7 @@ export class New_Timeline extends UI_Component{
       // this.#LAST_SELECTED = position;
       
     }else{
-      this.#CALLBACKS.updateCurrentFrame(frameState.id);
+      this.#CALLBACKS.updateCurrentFrame(frameState.position);
       // chamará de volta via stateManager notify o this.setCurrentFrame
     }
 
@@ -94,10 +105,11 @@ export class New_Timeline extends UI_Component{
     const result = [];
     for (let i = selected.length-1; i >=0 ; i--) {
       const frameState = selected[i];
-      const newId = duplicationFunction(frameState.id);
+      const newId = duplicationFunction(frameState.position);
       const dup_frame = this.#crFrame( frameState.position+1, newId);
       result.push(dup_frame.getFrameState());
     }
+    this.solveFramePositions();
     return result;
   }
 
@@ -110,6 +122,7 @@ export class New_Timeline extends UI_Component{
       const rem_frame = this.#Frames_state.splice(frameState.position,1)[0];
       result.push(rem_frame);
     }
+    this.solveFramePositions();
     return result;
   }
 
@@ -163,7 +176,7 @@ export class New_Timeline extends UI_Component{
     this.#LayersArea.innerHTML="";
     for(let i = 0; i <this.#Frames_state.length;i++){
       const frame= this.#Frames_list[ this.#Frames_state[i].id ];
-      frame.setTag(i);
+      frame.setTag(this.#Frames_state[i].id);
       this.#LayersArea.appendChild(frame.root);
       frame.draggable = 'true';
     }
@@ -189,7 +202,7 @@ export class New_Timeline extends UI_Component{
         break;
       case 2: //"Ping-Pong"
         if(this.#properties.end_frame == this.#properties.start_frame)   return
-        else if(this.#properties.currentFrame >= this.#properties.end_frame || this.#properties.currentFrame <= this.#properties.start_frame) {
+        else if(this.#properties.currentFrame +this.vel> this.#properties.end_frame || this.#properties.currentFrame+this.vel < this.#properties.start_frame) {
           this.vel *=-1;
         }
         break;
@@ -199,4 +212,13 @@ export class New_Timeline extends UI_Component{
     }
     this.#CALLBACKS.updateCurrentFrame(this.#properties.currentFrame<this.#properties.start_frame?this.#properties.start_frame:this.#properties.currentFrame+this.vel);
   }
+
+  solveFramePositions(){
+    for (let i = 0; i < this.#Frames_state.length; i++) {
+      this.#Frames_state[i].position = i;
+    }
+  }
+
+
+
 }

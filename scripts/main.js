@@ -297,10 +297,10 @@ const btnRemoveFrame = document.getElementById("btn-remove-frame");
 
 const createFrame = (position, total, totalLayers)=>{
   const id = data.newFrame(position, totalLayers);
-  newTimeline.createFrames(id);
+  newTimeline.createFrames(position, id);
   // timeline.createFrames(position, id)
+  orchestrator.updateCurrentFrameAndTotalFrame(position, total+1);
   newTimeline.renderFrames()
-  orchestrator.updateCurrentFrameAndTotalFrame(id, total+1);
 
 }
 
@@ -340,13 +340,13 @@ btnDuplicateFrame.addEventListener("pointerdown", ()=>{
 btnFrameBefore.addEventListener("pointerdown", ()=>{
   const { currentFrame, totalFrames, totalLayers} = stateManager.getState();
   createFrame(currentFrame, totalFrames, totalLayers);
-  orchestrator.updateEndFrame(endingFrame.getValue()+1);
+  // orchestrator.updateEndFrame(endingFrame.getValue()+1);
 });
 
 btnFrameAfter.addEventListener("pointerdown", ()=>{
   const {currentFrame, totalFrames, totalLayers} = stateManager.getState();
   createFrame(currentFrame+1, totalFrames, totalLayers);
-  orchestrator.updateEndFrame(endingFrame.getValue()+1);
+  // orchestrator.updateEndFrame(endingFrame.getValue()+1);
 });
 
 
@@ -378,8 +378,7 @@ stateManager.subscribe((s)=>{
   
   // layer update 
   console.log(data)
-  newTimeline.setCurrentFrame(s.currentFrame);
-
+  const activeFrameID = newTimeline.setCurrentFrame(s.currentFrame);
   newLayerManager.setActiveLayer(s.activeLayer);
   
   //pixelDocument.setActiveLayer(s.activeLayer);
@@ -390,10 +389,12 @@ stateManager.subscribe((s)=>{
 
 
 //  pixelDocument.setActiveFrame(s.currentFrame);
-  pixelDocument.setFrameAndLayer(s.currentFrame, s.activeLayer);
+  pixelDocument.setFrameAndLayer(activeFrameID, s.activeLayer);
   
   const layerNodes = newLayerManager.getAllNodes();
-  const frameData = data.getFrameData(s.currentFrame);
+
+  // const frameData = data.getFrameData(s.currentFrame);
+  const frameData = data.getFrameData(activeFrameID);
   
   render.renderLayers(layerNodes, frameData , s.activeLayer);
   newLayerManager.setLayersImageThumb(layerNodes, frameData);
