@@ -333,7 +333,7 @@ const createFrame = (position, total, totalLayers)=>{
 
 const duplicateFrame = (position, total, totalLayers)=>{
   // const id = data.duplicateFrame(position, totalLayers);
-  const result = newTimeline.duplicateFrame((e)=>data.duplicateFrame(e,totalLayers));
+  const result = newTimeline.duplicateFrame((e,id)=>data.duplicateFrame(e,id,totalLayers));
   newTimeline.renderFrames();
   orchestrator.updateTotalFrames(total+result.length);
   // timeline.createFrames(position, id)

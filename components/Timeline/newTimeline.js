@@ -106,7 +106,7 @@ export class New_Timeline extends UI_Component{
     const result = [];
     for (let i = selected.length-1; i >=0 ; i--) {
       const frameState = selected[i];
-      const newId = duplicationFunction(frameState.position);
+      const newId = duplicationFunction(frameState.position,frameState.id);
       const dup_frame = this.#crFrame( frameState.position+1, newId);
       result.push(dup_frame.getFrameState());
     }
