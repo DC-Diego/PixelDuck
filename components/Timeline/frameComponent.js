@@ -71,7 +71,7 @@ class FrameComponent extends UI_Component{
   }
 
   setTag(v){
-    return;
+    // return;
     this.#frameTag.innerText = v;
   }
 
