@@ -6,34 +6,15 @@ class Data{
   #frameData = [];
   #renderableFrames = [];
   
-  // MELHOR CANDIDATO para CONTROLLER GERAL: History, Timeline, Layers, ActiveLayerMatrix, Render, Tool
-
   constructor(){
     // this.newFrame(0);
   }
 
   getFrameById(id){
     return this.#frameData[id];
-    const position = this.#renderableFrames[id].position;
-
-    return this.#frameData[position];
-
   }
   getFrameData(id){
     return this.#frameData[id].getContent()
-    // console.log(this.#frameData)
-    return this.getFrameById(id).getContent();
-
-  }
-
-
-  getPosition(pos){
-    return this.#renderableFrames[pos].position;
-  }
-
-  removeFrame(position){
-    this.#renderableFrames[position].isRenderable = false;
-    return position;
   }
 
   duplicateFrame(position, dup_id ,totalLayers){
@@ -74,10 +55,6 @@ class Data{
     this.#renderableFrames.splice(position, 0, {  position: id, isRenderable: true});
     return id;
   }
-
-  // removeFrame(id){
-  //   this.#renderableFrames[id].isRenderable = false;
-  // }
 
 
   newLayer(){

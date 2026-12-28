@@ -87,6 +87,7 @@ class Stepper extends UI_Component{
   }
 
   #filterInput = (e)=>{
+    if(e.key == 'Enter') this.#change();
     if((e.key < '0' ||  e.key > '9') && e.code!="Backspace" && e.code != "ArrowLeft" && e.code != "ArrowRight") e.preventDefault();
   } 
   #fixInput = (e)=>{

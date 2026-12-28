@@ -325,7 +325,6 @@ const btnRemoveFrame = document.getElementById("btn-remove-frame");
 const createFrame = (position, total, totalLayers)=>{
   const id = data.newFrame(position, totalLayers);
   newTimeline.createFrames(position, id);
-  // timeline.createFrames(position, id)
   orchestrator.updateCurrentFrameAndTotalFrame(position, total+1);
   newTimeline.renderFrames()
 
@@ -336,13 +335,9 @@ const duplicateFrame = (position, total, totalLayers)=>{
   const result = newTimeline.duplicateFrame((e,id)=>data.duplicateFrame(e,id,totalLayers));
   newTimeline.renderFrames();
   orchestrator.updateTotalFrames(total+result.length);
-  // timeline.createFrames(position, id)
 }
 
 const removeFrame = (position, total)=>{
-  // data.removeFrame(position);
-  // data.reorder(position, total-1)
-  // timeline.removeFrame();
   const result = newTimeline.removeFrame()
   newTimeline.renderFrames();
   orchestrator.updateTotalFrames(total-result.length);
@@ -384,6 +379,7 @@ btnFrameAfter.addEventListener("pointerdown", ()=>{
 stateManager.subscribe((s)=>{
   //TotalFrames
   // timeline.setFrameContainerWidth(s.totalFrames);
+  newTimeline.setFrameContainerWidth(s.totalFrames);
   
   //updateMaxFrameControllers
   currentFrame.setMaxInput(s.totalFrames-1);
@@ -395,13 +391,10 @@ stateManager.subscribe((s)=>{
   startingFrame.setValue(s.startFrame);
   endingFrame.setValue(s.endFrame);
 
-  // timeline.setStartFrame(s.startFrame);
-  // timeline.setEndFrame(s.endFrame);
   newTimeline.setStartFrame(s.startFrame);
   newTimeline.setEndFrame(s.endFrame);
 
   //loopingType
-  // timeline.setLoopingType(s.loopingType);
   newTimeline.setLoopingType(s.loopingType);
 
   playSpeed.setValue(s.speed)
@@ -415,7 +408,6 @@ stateManager.subscribe((s)=>{
   layerOpacity.setValue(newLayerManager.getOpacity());
   
   // Render + infos
-  // timeline.setFrameById(s.currentFrame);
 
 
 //  pixelDocument.setActiveFrame(s.currentFrame);
@@ -463,7 +455,6 @@ window.addEventListener('keydown', (e)=>{
       if(intervalId == null){
 
         intervalId = setInterval(() => {
-          // timeline.animation();
           newTimeline.animation();
         }, 1000/(fps*playSpeed.getValue()));
       }else{

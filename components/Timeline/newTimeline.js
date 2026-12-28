@@ -9,9 +9,15 @@ export class New_Timeline extends UI_Component{
   static #SHIFT_PRESSED = false;
   static #CTRL_PRESSED = false;
 
-  #LayersArea = null;
+  #FramesArea = null;
   #Frames_list = [];
   #Frames_state = [];
+
+  #LayoutProperties = {
+    WIDTH: document.body.clientWidth,
+    FRAME_WIDTH: 120,
+    FRAME_GAP:6,
+  }
   #properties = {
     loopingType: 0,
     FPS: 24,
@@ -28,7 +34,7 @@ export class New_Timeline extends UI_Component{
   constructor(root, frameArea, CALLBACKS){
     super(root);
 
-    this.#LayersArea = frameArea;
+    this.#FramesArea = frameArea;
     this.#CALLBACKS = CALLBACKS;
     this.on(document, "keydown", New_Timeline.#documentKey);
     this.on(document, "keyup", New_Timeline.#documentKey);
@@ -47,7 +53,7 @@ export class New_Timeline extends UI_Component{
 
     this.#Frames_list[id].setActive(true);
     this.#Frames_list[id].setSelected(true);
-
+    this.centerScroll();
     return id;
   }
 
@@ -174,11 +180,11 @@ export class New_Timeline extends UI_Component{
   }
 
   renderFrames = ()=>{
-    this.#LayersArea.innerHTML="";
+    this.#FramesArea.innerHTML="";
     for(let i = 0; i <this.#Frames_state.length;i++){
       const frame= this.#Frames_list[ this.#Frames_state[i].id ];
       frame.setTag(this.#Frames_state[i].id);
-      this.#LayersArea.appendChild(frame.root);
+      this.#FramesArea.appendChild(frame.root);
       frame.draggable = 'true';
     }
   }
@@ -222,6 +228,16 @@ export class New_Timeline extends UI_Component{
     }
   }
 
+  centerScroll(){
+    const {FRAME_GAP, FRAME_WIDTH, WIDTH} = this.#LayoutProperties; 
+    const frameSize = 2*FRAME_GAP+FRAME_WIDTH;
+    this.root.scrollTo(frameSize*this.#activeID-0.5*(WIDTH-frameSize+FRAME_GAP),0)
 
-
+  }
+  setFrameContainerWidth = (totalFrames)=>{
+    const { FRAME_WIDTH, FRAME_GAP } =  this.#LayoutProperties;
+    this.#FramesArea.style.minWidth = `${(FRAME_WIDTH+FRAME_GAP*2)*totalFrames}px`;
+    this.#FramesArea.style.maxWidth = `${(FRAME_WIDTH+FRAME_GAP*2)*totalFrames}px`;
+   
+  }
 }
