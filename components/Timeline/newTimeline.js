@@ -36,8 +36,8 @@ export class New_Timeline extends UI_Component{
 
  
   setCurrentFrame(frame){
-
     this.#Frames_list[this.#activeID].setActive(false);
+    if(frame > this.#Frames_state.length-1) frame = this.#Frames_state.length-1;
     this.#properties.currentFrame = frame;
     this.deselectAllFrames();
     // const frameState = this.#Frames_list[frame].getFrameState();
