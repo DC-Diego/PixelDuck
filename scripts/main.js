@@ -36,15 +36,20 @@ ToolsService.pixelDocument = pixelDocument;
 
 const canvasArea = document.getElementById("canvasArea");
 
+const CommitStateService=()=>{
+  orchestrator.commit();
+}
 
 const timeline = new Timeline(document.getElementById("timeline-viewport") , document.getElementById("frameArea"), { updateCurrentFrame: orchestrator.updateCurrentFrame, reorderFrames: data.reorder });
 
-const newTimeline = new New_Timeline(document.getElementById("timeline-viewport") , document.getElementById("frameArea"), { updateCurrentFrame: orchestrator.updateCurrentFrame, reorderFrames: data.reorder })
+const newTimeline = new New_Timeline(document.getElementById("timeline-viewport") , document.getElementById("frameArea"), { updateCurrentFrame: orchestrator.updateCurrentFrame, reorderFrames: data.reorder, commit: CommitStateService })
 
 
 // const layerManager = new LayerManager(document.getElementById("layer-area") ,  { updateActiveLayer: orchestrator.updateActiveLayer, updateTotalLayers: orchestrator.updateTotalLayers, updateActiveAndTotal: orchestrator.updateActiveAndTotal  });
 
-const newLayerManager = new new_LayerManager(document.getElementById("layer-area") ,  { updateActiveLayer: orchestrator.updateActiveLayer, updateTotalLayers: orchestrator.updateTotalLayers, updateActiveAndTotal: orchestrator.updateActiveAndTotal  });
+
+
+const newLayerManager = new new_LayerManager(document.getElementById("layer-area") ,  { updateActiveLayer: orchestrator.updateActiveLayer, commit: CommitStateService  });
 
 
 const App = new AppPipeline(pixelDocument);
@@ -67,6 +72,8 @@ const CommitToHistoryService=()=>{
   App.Commit(); 
   
 }
+
+
 
 const toolChangeService=(props)=>{
   propertiesManager.setNewPropertyTab(props);
@@ -211,17 +218,25 @@ const layersSplitter = new Splitter (document.getElementById("layers"), 'h', 1);
 
 
 
-const currentFrame = new Stepper(document.getElementById("currentFrame"),1 ,1, true,
-  orchestrator.updateCurrentFrame );
+const currentFrame = new Stepper(document.getElementById("currentFrame"),1 ,1, true, (e)=>{
+  orchestrator.updateCurrentFrame(e);
+  CommitStateService();
+  } );
 
-const startingFrame = new Stepper(document.getElementById("starterFrame"), 1,1, false, orchestrator.updateStartFrame );
+const startingFrame = new Stepper(document.getElementById("starterFrame"), 1,1, false, (e)=>{
+  orchestrator.updateStartFrame(e);
+  CommitStateService();
+});
 const layerOpacity = new Stepper(document.getElementById("opacity"), 1,0.5, true, (e)=>{ 
   newLayerManager.setOpacity(e)
   TEMPORARY_SETCANVASOPACITY(e);
 
 });
 
-const endingFrame= new Stepper(document.getElementById("endingFrame"), 1,1, false, orchestrator.updateEndFrame);
+const endingFrame= new Stepper(document.getElementById("endingFrame"), 1,1, false, (e)=>{
+  orchestrator.updateEndFrame(e);
+  CommitStateService();
+});
 const onionSkin = new ToggleReveal(document.getElementById("onionSkin"));
 
 const onionSkinOptions = document.getElementById('onionSkinAdvancedOptions');
@@ -229,9 +244,19 @@ onionSkinOptions.addEventListener('pointerdown', ()=>{
   renderComponent(document.body, confirmDialog('Onion Skin', 'Advanced options'));  
 })
 
-const playSpeed= new Stepper(document.getElementById("playSpeed"), 0.01, 0.85, false, orchestrator.updateSpeed);
-const loopCombo = new ComboBox(document.getElementById("loopingMode"), ["Play once", "Playback", "Ping-Pong"], orchestrator.updateLoopingType);
-const FPSinput = new PresetInput(document.getElementById("FPSset"), ["24", "48", "60", "120"], orchestrator.updateFPS);
+const playSpeed= new Stepper(document.getElementById("playSpeed"), 0.01, 0.85, false, (e)=>{
+  orchestrator.updateSpeed(e);
+  CommitStateService();
+
+});
+const loopCombo = new ComboBox(document.getElementById("loopingMode"), ["Play once", "Playback", "Ping-Pong"], (e)=>{
+  orchestrator.updateLoopingType(e);
+  CommitStateService();
+});
+const FPSinput = new PresetInput(document.getElementById("FPSset"), ["24", "48", "60", "120"], (e)=>{
+  orchestrator.updateFPS(e);
+  CommitStateService();
+});
 
 playSpeed.setValue(1);
 
@@ -241,24 +266,26 @@ const btnDuplicateLayer = document.getElementById("btn-duplicate-layer");
 const btnGroupLayers = document.getElementById("btn-group-layers");
 
 
-const createLayer = (position, totalLayers)=>{
+const createLayer = (position, totalLayers)=>{ 
   if(totalLayers == 0) position = 0
   const layer = newLayerManager.createLayer();
   data.newLayer();
   orchestrator.updateActiveAndTotal(layer.getId(), newLayerManager.getTotalLayers());
+  CommitStateService();
   newLayerManager.render()
   
 }
 const duplicateLayer = (position, totalLayers)=>{
   const qtd = newLayerManager.duplicateSelected(data.duplicateLayer);
   orchestrator.updateActiveAndTotal(newLayerManager.getActiveLayer(), newLayerManager.getTotalLayers());
+  CommitStateService();
   newLayerManager.render();
 }
 
 const removeLayer = (totalLayers)=>{
   newLayerManager.removeSelected()
   orchestrator.updateActiveAndTotal(-1, newLayerManager.getTotalLayers());
-
+  CommitStateService();
   newLayerManager.render()
   // orchestrator.updateTotalLayers(totalLayers-1);
 
@@ -328,25 +355,28 @@ createLayer(0,0);
 btnRemoveFrame.addEventListener("pointerdown", ()=>{
   const {currentFrame, totalFrames} = stateManager.getState();
   removeFrame(currentFrame, totalFrames);
-
+  CommitStateService();
 });
 
 btnDuplicateFrame.addEventListener("pointerdown", ()=>{
   const {currentFrame, totalFrames, totalLayers} = stateManager.getState();
   duplicateFrame(currentFrame+1, totalFrames, totalLayers)  
   orchestrator.updateEndFrame(endingFrame.getValue()+1);
+  CommitStateService();
 });
 
 btnFrameBefore.addEventListener("pointerdown", ()=>{
   const { currentFrame, totalFrames, totalLayers} = stateManager.getState();
   createFrame(currentFrame, totalFrames, totalLayers);
-  // orchestrator.updateEndFrame(endingFrame.getValue()+1);
+  orchestrator.updateEndFrame(endingFrame.getValue()+1);
+  CommitStateService();
 });
 
 btnFrameAfter.addEventListener("pointerdown", ()=>{
   const {currentFrame, totalFrames, totalLayers} = stateManager.getState();
   createFrame(currentFrame+1, totalFrames, totalLayers);
-  // orchestrator.updateEndFrame(endingFrame.getValue()+1);
+  orchestrator.updateEndFrame(endingFrame.getValue()+1);
+  CommitStateService();
 });
 
 

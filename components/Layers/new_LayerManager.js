@@ -105,10 +105,12 @@ export class new_LayerManager extends UI_Component{
     this.#Groups_list[position].setSelected(true);
     this.#ACTIVE_GROUP = position;
     this.#ORCHESTRATOR_EVENTS.updateActiveLayer(-1);
+    this.#ORCHESTRATOR_EVENTS.commit();
   }
-
+  
   layerPointerDown(position){
     this.#ORCHESTRATOR_EVENTS.updateActiveLayer(position);
+    this.#ORCHESTRATOR_EVENTS.commit();
   }
 
 

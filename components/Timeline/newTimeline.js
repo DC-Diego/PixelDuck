@@ -93,6 +93,7 @@ export class New_Timeline extends UI_Component{
       
     }else{
       this.#CALLBACKS.updateCurrentFrame(frameState.position);
+      this.#CALLBACKS.commit();
       // chamará de volta via stateManager notify o this.setCurrentFrame
     }
 
@@ -195,6 +196,7 @@ export class New_Timeline extends UI_Component{
       case 1: //"Playback"
         if(this.#properties.currentFrame >= this.#properties.end_frame){
           this.#CALLBACKS.updateCurrentFrame(this.#properties.start_frame);
+          this.#CALLBACKS.commit();
           return;
         }
 
@@ -211,6 +213,7 @@ export class New_Timeline extends UI_Component{
         break;
     }
     this.#CALLBACKS.updateCurrentFrame(this.#properties.currentFrame<this.#properties.start_frame?this.#properties.start_frame:this.#properties.currentFrame+this.vel);
+    this.#CALLBACKS.commit();
   }
 
   solveFramePositions(){
