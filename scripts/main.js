@@ -22,6 +22,7 @@ import { PropertiesManager } from '../components/Properties/PropertiesManager.js
 import { PixelDocument } from '../core/PixelDocument.js';
 import { ToolsService } from '../Tools/ToolsService.js';
 import { new_LayerManager } from '../components/Layers/new_LayerManager.js';
+import { New_Timeline } from '../components/Timeline/newTimeline.js';
 
 const stateManager = new StateManager();
 const orchestrator = new Orchestrator(stateManager);
@@ -37,6 +38,8 @@ const canvasArea = document.getElementById("canvasArea");
 
 
 const timeline = new Timeline(document.getElementById("timeline-viewport") , document.getElementById("frameArea"), { updateCurrentFrame: orchestrator.updateCurrentFrame, reorderFrames: data.reorder });
+
+const newTimeline = new New_Timeline(document.getElementById("timeline-viewport") , document.getElementById("frameArea"), { updateCurrentFrame: orchestrator.updateCurrentFrame, reorderFrames: data.reorder })
 
 
 // const layerManager = new LayerManager(document.getElementById("layer-area") ,  { updateActiveLayer: orchestrator.updateActiveLayer, updateTotalLayers: orchestrator.updateTotalLayers, updateActiveAndTotal: orchestrator.updateActiveAndTotal  });
@@ -295,19 +298,25 @@ const btnRemoveFrame = document.getElementById("btn-remove-frame");
 const createFrame = (position, total, totalLayers)=>{
   const id = data.newFrame(position, totalLayers);
   orchestrator.updateTotalFrames(total+1);
-  timeline.createFrames(position, id)
+  newTimeline.createFrames(id);
+  // timeline.createFrames(position, id)
+  newTimeline.renderFrames()
 }
 
 const duplicateFrame = (position, total, totalLayers)=>{
-  const id = data.duplicateFrame(position, totalLayers);
+  // const id = data.duplicateFrame(position, totalLayers);
   orchestrator.updateTotalFrames(total+1);
-  timeline.createFrames(position, id)
+  const duplicatedFrames = newTimeline.duplicateFrame(data.duplicateFrame);
+  // timeline.createFrames(position, id)
+  newTimeline.renderFrames();
 }
 
 const removeFrame = (position, total)=>{
-  data.removeFrame(position);
-  data.reorder(position, total-1)
-  timeline.removeFrame();
+  // data.removeFrame(position);
+  // data.reorder(position, total-1)
+  // timeline.removeFrame();
+  newTimeline.removeFrame()
+  newTimeline.renderFrames();
   orchestrator.updateTotalFrames(total-1);
 }
 
@@ -343,7 +352,7 @@ btnFrameAfter.addEventListener("pointerdown", ()=>{
 
 stateManager.subscribe((s)=>{
   //TotalFrames
-  timeline.setFrameContainerWidth(s.totalFrames);
+  // timeline.setFrameContainerWidth(s.totalFrames);
   
   //updateMaxFrameControllers
   currentFrame.setMaxInput(s.totalFrames-1);
@@ -354,11 +363,16 @@ stateManager.subscribe((s)=>{
   currentFrame.setValue(s.currentFrame);
   startingFrame.setValue(s.startFrame);
   endingFrame.setValue(s.endFrame);
-  timeline.setStartFrame(s.startFrame);
-  timeline.setEndFrame(s.endFrame);
+
+  // timeline.setStartFrame(s.startFrame);
+  // timeline.setEndFrame(s.endFrame);
+  newTimeline.setStartFrame(s.startFrame);
+  newTimeline.setEndFrame(s.endFrame);
 
   //loopingType
-  timeline.setLoopingType(s.loopingType);
+  // timeline.setLoopingType(s.loopingType);
+  newTimeline.setLoopingType(s.loopingType);
+
   playSpeed.setValue(s.speed)
   
   // layer update 
@@ -370,7 +384,10 @@ stateManager.subscribe((s)=>{
   layerOpacity.setValue(newLayerManager.getOpacity());
   
   // Render + infos
-  timeline.setFrameById(s.currentFrame);
+  // timeline.setFrameById(s.currentFrame);
+  newTimeline.setCurrentFrame(s.currentFrame);
+
+
 //  pixelDocument.setActiveFrame(s.currentFrame);
   pixelDocument.setFrameAndLayer(s.currentFrame, s.activeLayer);
   
@@ -414,7 +431,8 @@ window.addEventListener('keydown', (e)=>{
       if(intervalId == null){
 
         intervalId = setInterval(() => {
-          timeline.animation();
+          // timeline.animation();
+          newTimeline.animation();
         }, 1000/(fps*playSpeed.getValue()));
       }else{
         clearInterval(intervalId);

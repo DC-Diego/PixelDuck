@@ -3,12 +3,13 @@
 import { UI_Component } from '../UI/UI_Component.js';
 import { FrameComponent } from './frameComponent.js';
 
-class New_Timeline extends UI_Component{
+export class New_Timeline extends UI_Component{
 
 
   static #SHIFT_PRESSED = false;
   static #CTRL_PRESSED = false;
 
+  #LayersArea = null;
   #Frames_list = [];
   #Frames_state = [];
   #properties = {
@@ -26,6 +27,7 @@ class New_Timeline extends UI_Component{
   constructor(root, frameArea, CALLBACKS){
     super(root);
 
+    this.#LayersArea = frameArea;
     this.#CALLBACKS = CALLBACKS;
     this.on(document, "keydown", New_Timeline.#documentKey);
     this.on(document, "keyup", New_Timeline.#documentKey);
@@ -61,6 +63,7 @@ class New_Timeline extends UI_Component{
   }
 
   createFrames = (id)=>{
+    console.log("FUNFUNFNUFNUFNUFUNFNU")
     return this.#crFrame( this.#properties.currentFrame+1,id)
 
   }
@@ -155,6 +158,15 @@ class New_Timeline extends UI_Component{
 
   }
 
+  renderFrames = ()=>{
+    this.#LayersArea.innerHTML="";
+    for(let i = 0; i <this.#Frames_state.length;i++){
+      const frame= this.#Frames_list[ this.#Frames_state[i].id ];
+      frame.setTag(i);
+      this.#LayersArea.appendChild(frame.root);
+      frame.draggable = 'true';
+    }
+  }
 
   
   vel = 1;
@@ -184,6 +196,6 @@ class New_Timeline extends UI_Component{
       default:
         break;
     }
-    this.#CALLBACKS.updateCurrentFrame(this.#activeID<this.#startFrame?this.#startFrame:this.#activeID+this.vel);
+    this.#CALLBACKS.updateCurrentFrame(this.#properties.currentFrame<this.#properties.start_frame?this.#properties.start_frame:this.#properties.currentFrame+this.vel);
   }
 }

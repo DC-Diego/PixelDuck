@@ -5,6 +5,7 @@ class FrameComponent extends UI_Component{
   #frameState;
   #before
   #after
+  #frameTag;
 
   constructor(frameState, TIMELINE_EVENTS = null){
     super(document.createElement('div'));
@@ -14,10 +15,16 @@ class FrameComponent extends UI_Component{
     this.#before = document.createElement("div")
     this.#before.classList.add("js-frame-markers");
     this.#before.style.left = '-15%';
+    
     this.#after = document.createElement("div")
     this.#after.classList.add("js-frame-markers");
     this.#after.style.right = '-15%';
+    
+    this.#frameTag = document.createElement("h1");
+    
+
     this.root.appendChild(this.#before);
+    this.root.appendChild(this.#frameTag);
     this.root.appendChild(this.#after);
     // this.on(this.root,'dragstart', (e)=>TIMELINE_EVENTS.dragstart(e))
     // this.on(this.root,'dragstart', ()=>)
@@ -56,7 +63,10 @@ class FrameComponent extends UI_Component{
     else this.root.classList.remove("active");
   }
 
+  setTag(v){
+    this.#frameTag.innerText = v;
 
+  }
 
 }
 
