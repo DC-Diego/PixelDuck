@@ -48,6 +48,11 @@ class Orchestrator {
     this.stateManager.setState({currentFrame: v});
   }
 
+  updateCurrentFrameAndTotalFrame = (v,t)=>{
+    this.stateManager.setState({currentFrame: v, totalFrames: t});
+
+  }
+
   updateStartFrame = (v)=>{
     const e = this.stateManager.getState().endFrame;
     if(v > e){

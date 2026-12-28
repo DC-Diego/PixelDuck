@@ -297,27 +297,28 @@ const btnRemoveFrame = document.getElementById("btn-remove-frame");
 
 const createFrame = (position, total, totalLayers)=>{
   const id = data.newFrame(position, totalLayers);
-  orchestrator.updateTotalFrames(total+1);
   newTimeline.createFrames(id);
   // timeline.createFrames(position, id)
   newTimeline.renderFrames()
+  orchestrator.updateCurrentFrameAndTotalFrame(id, total+1);
+
 }
 
 const duplicateFrame = (position, total, totalLayers)=>{
   // const id = data.duplicateFrame(position, totalLayers);
-  orchestrator.updateTotalFrames(total+1);
-  const duplicatedFrames = newTimeline.duplicateFrame(data.duplicateFrame);
-  // timeline.createFrames(position, id)
+  const result = newTimeline.duplicateFrame((e)=>data.duplicateFrame(e,totalLayers));
   newTimeline.renderFrames();
+  orchestrator.updateTotalFrames(total+result.length);
+  // timeline.createFrames(position, id)
 }
 
 const removeFrame = (position, total)=>{
   // data.removeFrame(position);
   // data.reorder(position, total-1)
   // timeline.removeFrame();
-  newTimeline.removeFrame()
+  const result = newTimeline.removeFrame()
   newTimeline.renderFrames();
-  orchestrator.updateTotalFrames(total-1);
+  orchestrator.updateTotalFrames(total-result.length);
 }
 
 createFrame(0,0,0);
@@ -377,6 +378,7 @@ stateManager.subscribe((s)=>{
   
   // layer update 
   console.log(data)
+  newTimeline.setCurrentFrame(s.currentFrame);
 
   newLayerManager.setActiveLayer(s.activeLayer);
   
@@ -385,7 +387,6 @@ stateManager.subscribe((s)=>{
   
   // Render + infos
   // timeline.setFrameById(s.currentFrame);
-  newTimeline.setCurrentFrame(s.currentFrame);
 
 
 //  pixelDocument.setActiveFrame(s.currentFrame);

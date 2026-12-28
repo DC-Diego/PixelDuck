@@ -36,7 +36,7 @@ class Data{
 
   duplicateFrame(position, totalLayers){
     const id = this.newFrame(position, totalLayers);
-    this.#frameData[id].setContent( this.duplicateFrameContent(this.#frameData[this.getPosition(position-1)].getContent()) );
+    this.#frameData[id].setContent( this.duplicateFrameContent(this.#frameData[position].getContent()) );
     return id;
   }
 
