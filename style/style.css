@@ -165,7 +165,7 @@ body{
   /* width: 500px;
   height: 200px; */
   position: relative;
-  background-color: var(--text-color);
+  background-color: #dddddd;
   display: flex;
   align-items: center;
   user-select: none;
