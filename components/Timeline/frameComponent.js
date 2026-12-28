@@ -6,6 +6,8 @@ class FrameComponent extends UI_Component{
   #before
   #after
   #frameTag;
+  #TIMELINE_EVENTS = null;
+
 
   constructor(frameState, TIMELINE_EVENTS = null){
     super(document.createElement('div'));
@@ -22,10 +24,14 @@ class FrameComponent extends UI_Component{
     
     this.#frameTag = document.createElement("h1");
     
-
     this.root.appendChild(this.#before);
     this.root.appendChild(this.#frameTag);
     this.root.appendChild(this.#after);
+
+    this.#TIMELINE_EVENTS = TIMELINE_EVENTS;
+    
+    this.on(this.root, 'pointerdown', (e)=>this.#TIMELINE_EVENTS.pointerDown(e, this.#frameState) );
+
     // this.on(this.root,'dragstart', (e)=>TIMELINE_EVENTS.dragstart(e))
     // this.on(this.root,'dragstart', ()=>)
     // this.on(this.root,'dragstart', ()=>)
@@ -65,6 +71,16 @@ class FrameComponent extends UI_Component{
 
   setTag(v){
     this.#frameTag.innerText = v;
+  }
+
+  setSelected(s){
+    this.#frameState.isSelected = s;
+    if(s){
+      this.root.classList.add("selected");
+    }else{
+      this.root.classList.remove("selected");
+
+    }
 
   }
 

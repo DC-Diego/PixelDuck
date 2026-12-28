@@ -40,8 +40,9 @@ export class New_Timeline extends UI_Component{
     console.log(frame)
     this.deselectAllFrames();
     const frameState = this.#Frames_list[frame].getFrameState();
-    frameState.isSelected = true;
+    // frameState.isSelected = true;
     this.#Frames_list[frame].setActive(true);
+    this.#Frames_list[frame].setSelected(true);
   }
 
 
@@ -74,8 +75,8 @@ export class New_Timeline extends UI_Component{
       // SELECIONAR DO ULTIMO SELECIONADO, ATÉ ESSA
 
     }else if(New_Timeline.#CTRL_PRESSED){
-      frameState.isSelected = !frameState.isSelected;
-      this.#Frames_list[frameState.id].setActive(frameState.isSelected);
+      const frame = this.#Frames_list[frameState.id]; 
+      frame.setSelected(!frameState.isSelected);
       
       // this.#LAST_SELECTED = position;
       
@@ -125,7 +126,7 @@ export class New_Timeline extends UI_Component{
 
   deselectAllFrames(){
     for (let i = 0; i < this.#Frames_state.length; i++) {
-      this.#Frames_state[i].isSelected = false;
+      this.#Frames_list[this.#Frames_state[i].id].setSelected(false);
     }
 
   }

@@ -186,9 +186,14 @@
   user-select: none;
   margin: 3px;
   display: block;
-
+  
   border: solid #00000000 3px;
 }
+.Frame:hover{ border: solid #ff4c4c 3px; scale: 1 1.15; transition: 0.1s;}
+
+
+
+
 .Frame.active{
   position: relative;
   border: solid #0e9fe7 3px;
@@ -209,14 +214,15 @@
   border-radius: 50%;
   background: radial-gradient(#ffffff 40%, #0e9fe7 40%);
 }
-
 .Frame.active:hover{  border: solid #0e9fe7 3px; margin: 0; scale: 1; transition: 0.1s; }
-.Frame:hover{ border: solid #ff4c4c 3px; scale: 1 1.15; transition: 0.1s;}
 
+
+.Frame.selected{ border: solid #0e9fe7 3px; transition: 0.1s;}
+/* 
 .Frame:hover .js-frame-markers{
   display: block;
 
-}
+} */
 
 .timeline-info{
   display: flex;
