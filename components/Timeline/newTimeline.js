@@ -70,7 +70,7 @@ export class New_Timeline extends UI_Component{
     this.#Frames_state.splice(position,0,frameState);
     const frame = new FrameComponent(frameState, 
         {
-          pointerDown: (e, frameState)=>this.#framePointerDown(e,frameState),
+          pointerDown: (e, frameState, pointerUP)=>this.#framePointerDown(e,frameState, pointerUP),
           moveFrames: (position)=>this.moveFrames(position)
         });
     this.#Frames_list.push(frame);
@@ -86,21 +86,23 @@ export class New_Timeline extends UI_Component{
 
   }
 
-  #framePointerDown(e, frameState){
+  #framePointerDown(e, frameState, pointerUp){
     e.stopPropagation()
-    if(New_Timeline.#SHIFT_PRESSED){
+    if(New_Timeline.#SHIFT_PRESSED && !pointerUp){
       // SELECIONAR DO ULTIMO SELECIONADO, ATÉ ESSA
 
-    }else if(New_Timeline.#CTRL_PRESSED){
+    }else if(New_Timeline.#CTRL_PRESSED && !pointerUp){
       const frame = this.#Frames_list[frameState.id]; 
       frame.setSelected(!frameState.isSelected);
       
       // this.#LAST_SELECTED = position;
       
     }else{
-      this.#CALLBACKS.updateCurrentFrame(frameState.position);
-      this.#CALLBACKS.commit();
-      // chamará de volta via stateManager notify o this.setCurrentFrame
+      if(!pointerUp){
+        this.#CALLBACKS.updateCurrentFrame(frameState.position);
+      }else{
+        this.#CALLBACKS.commit();
+      }       // chamará de volta via stateManager notify o this.setCurrentFrame
     }
 
   }
@@ -136,7 +138,8 @@ export class New_Timeline extends UI_Component{
   moveFrames(destiny){
     const selected = this.getSelectedFrames();
     const result = [];
-    console.log(selected)
+    
+    const activeFrame = this.#Frames_list[this.#Frames_state[this.#properties.currentFrame].id];
     const start =selected.length-1; 
     for(let i = start ; i >= 0;i--){
       const frameState = selected[i];
@@ -152,8 +155,9 @@ export class New_Timeline extends UI_Component{
       const frameState = selected[i];
       this.#Frames_state.splice(destiny,0,frameState);
     }
-    // console.log(this.#Frames_state)
     this.solveFramePositions();
+    this.#CALLBACKS.updateCurrentFrame(activeFrame.getFrameState().position);
+    this.#CALLBACKS.commit();
     this.renderFrames()
     return result;
   }
@@ -247,9 +251,7 @@ export class New_Timeline extends UI_Component{
   }
 
   solveFramePositions(){
-    // console.log(this.#Frames_state)
     for (let i = 0; i < this.#Frames_state.length; i++) {
-
       while(i < this.#Frames_state.length && this.#Frames_state[i] === null){
         this.#Frames_state.splice(i,1);
       }
@@ -257,7 +259,6 @@ export class New_Timeline extends UI_Component{
         
       this.#Frames_state[i].position = i;
     }
-    // console.log(this.#Frames_state)
   }
 
   centerScroll(){
