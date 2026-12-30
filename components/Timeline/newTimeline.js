@@ -70,8 +70,8 @@ export class New_Timeline extends UI_Component{
     this.#Frames_state.splice(position,0,frameState);
     const frame = new FrameComponent(frameState, 
         {
-          pointerDown: (e, frameState)=>this.#framePointerDown(e,frameState)
-        
+          pointerDown: (e, frameState)=>this.#framePointerDown(e,frameState),
+          moveFrames: (position)=>this.moveFrames(position)
         });
     this.#Frames_list.push(frame);
     return frame;
@@ -133,6 +133,30 @@ export class New_Timeline extends UI_Component{
     return result;
   }
 
+  moveFrames(destiny){
+    const selected = this.getSelectedFrames();
+    const result = [];
+    console.log(selected)
+    const start =selected.length-1; 
+    for(let i = start ; i >= 0;i--){
+      const frameState = selected[i];
+      const action = {
+        frameState: frameState,
+        before: frameState.position,
+        after: destiny
+      };
+      this.#Frames_state[frameState.position] = null;
+      result.push(action);
+    }
+    for(let i = start ; i >= 0;i--){
+      const frameState = selected[i];
+      this.#Frames_state.splice(destiny,0,frameState);
+    }
+    // console.log(this.#Frames_state)
+    this.solveFramePositions();
+    this.renderFrames()
+    return result;
+  }
 
 
   getSelectedFrames(){
@@ -223,9 +247,17 @@ export class New_Timeline extends UI_Component{
   }
 
   solveFramePositions(){
+    // console.log(this.#Frames_state)
     for (let i = 0; i < this.#Frames_state.length; i++) {
+
+      while(i < this.#Frames_state.length && this.#Frames_state[i] === null){
+        this.#Frames_state.splice(i,1);
+      }
+      if(i >= this.#Frames_state.length) break;
+        
       this.#Frames_state[i].position = i;
     }
+    // console.log(this.#Frames_state)
   }
 
   centerScroll(){

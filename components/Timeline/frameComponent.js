@@ -12,6 +12,8 @@ class FrameComponent extends UI_Component{
   constructor(frameState, TIMELINE_EVENTS = null){
     super(document.createElement('div'));
     this.root.classList.add("Frame");
+    this.root.draggable = 'true';
+
     this.#frameState = frameState;
 
     this.#before = document.createElement("div")
@@ -31,10 +33,15 @@ class FrameComponent extends UI_Component{
     this.#TIMELINE_EVENTS = TIMELINE_EVENTS;
     
     this.#frameTag.innerText = "FRA: "+this.#frameState.id
-    this.on(this.root, 'pointerdown', (e)=>this.#TIMELINE_EVENTS.pointerDown(e, this.#frameState) );
+    this.on(this.root, 'pointerdown', (e)=>{
+      this.#TIMELINE_EVENTS.pointerDown(e, this.#frameState);
+      console.log("POINTER DOWN ");
+    } );
 
-    // this.on(this.root,'dragstart', (e)=>TIMELINE_EVENTS.dragstart(e))
-    // this.on(this.root,'dragstart', ()=>)
+    this.on(this.root,'dragstart', (e)=>this.#dragStart(e))
+    this.on(this.root,'dragover', (e)=> this.#dragover(e));
+    this.on(this.root,'dragleave', (e)=> this.#dragleave(e));
+    this.on(this.root,'drop', (e)=> this.#drop(e));
     // this.on(this.root,'dragstart', ()=>)
 
 
@@ -59,6 +66,38 @@ class FrameComponent extends UI_Component{
       right: -15%;
    * 
   */
+  }
+
+  
+  #dragStart(){
+    console.log("DRAG START");
+  }
+
+  #drop(e){
+    if(e.offsetX  <this.root.clientWidth/2){
+      console.log(this.#frameState.position)
+      this.#TIMELINE_EVENTS.moveFrames(this.#frameState.position)
+    } else{
+      console.log(this.#frameState.position+1)
+      this.#TIMELINE_EVENTS.moveFrames(this.#frameState.position+1)
+
+    } 
+
+  }
+
+  #dragover(e){
+    e.preventDefault();
+    // e.stopPropagation();
+    // console.log(this.root)
+    this.root.classList.add("JSDraggingFrame")
+
+  }
+  #dragleave(e){
+    e.preventDefault();
+    e.stopPropagation();
+    console.log(e.target)
+    if(!this.root.contains(e.target))    this.root.classList.remove("JSDraggingFrame")
+
   }
 
   getFrameState(){
